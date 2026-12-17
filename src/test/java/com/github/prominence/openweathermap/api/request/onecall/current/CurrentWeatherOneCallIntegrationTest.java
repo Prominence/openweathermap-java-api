@@ -74,8 +74,8 @@ public class CurrentWeatherOneCallIntegrationTest extends ApiTest {
 
     @Test
     public void whenRetrieveCurrentOneCallResponseAsJava_thenOk() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        Assumptions.assumeTrue(System.getenv(RUN_ONE_CALL) != null, "Skipping one-call API calls.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
         final OneCallCurrentForecast currentWeatherData = getClient()
                 .oneCall()
                 .current()
@@ -89,8 +89,8 @@ public class CurrentWeatherOneCallIntegrationTest extends ApiTest {
 
     @Test
     public void whenRetrieveCurrentOneCallResponseAsJSON_thenOk() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        Assumptions.assumeTrue(System.getenv(RUN_ONE_CALL) != null, "Skipping one-call API calls.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
         final String responseJson = getClient()
                 .oneCall()
                 .current()
@@ -106,8 +106,8 @@ public class CurrentWeatherOneCallIntegrationTest extends ApiTest {
 
     @Test
     public void whenRetrieveCurrentOneCallResponseWithExclusionAsJava_thenOk() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        Assumptions.assumeTrue(System.getenv(RUN_ONE_CALL) != null, "Skipping one-call API calls.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
         final OneCallCurrentForecast currentWeatherData = getClient()
                 .oneCall()
                 .current()
@@ -124,8 +124,8 @@ public class CurrentWeatherOneCallIntegrationTest extends ApiTest {
 
     @Test
     public void whenRetrieveCurrentOneCallAsyncResponseAsJava_thenOk() throws ExecutionException, InterruptedException {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        Assumptions.assumeTrue(System.getenv(RUN_ONE_CALL) != null, "Skipping one-call API calls.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
         final CompletableFuture<OneCallCurrentForecast> currentWeatherDataFuture = getClient()
                 .oneCall()
                 .current()
@@ -140,8 +140,8 @@ public class CurrentWeatherOneCallIntegrationTest extends ApiTest {
 
     @Test
     public void whenRetrieveCurrentOneCallAsyncResponseAsJSON_thenOk() throws ExecutionException, InterruptedException {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        Assumptions.assumeTrue(System.getenv(RUN_ONE_CALL) != null, "Skipping one-call API calls.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
         final CompletableFuture<String> responseJsonFuture = getClient()
                 .oneCall()
                 .current()

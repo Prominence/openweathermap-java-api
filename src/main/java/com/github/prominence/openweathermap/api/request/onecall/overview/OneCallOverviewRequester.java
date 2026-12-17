@@ -20,39 +20,30 @@
  * SOFTWARE.
  */
 
-package com.github.prominence.openweathermap.api.request.onecall.v4;
+package com.github.prominence.openweathermap.api.request.onecall.overview;
 
-import com.github.prominence.openweathermap.api.enums.UnitSystem;
+import com.github.prominence.openweathermap.api.model.generic.location.Coordinates;
 import com.github.prominence.openweathermap.api.request.RequestSettings;
-import com.github.prominence.openweathermap.api.request.generic.GenericRequestTerminator;
-import com.github.prominence.openweathermap.api.request.generic.JsonApiTerminator;
+import lombok.NonNull;
+
+import static com.github.prominence.openweathermap.api.request.RequestSettings.LATITUDE_PARAM;
+import static com.github.prominence.openweathermap.api.request.RequestSettings.LONGITUDE_PARAM;
 
 /**
- * JSON-only terminator for One Call 4.0 endpoints.
- *
- * @param <T> response type
+ * Requester for One Call 3.0 weather overview ({@code /overview}).
  */
-public class OneCall4JsonRequestTerminator<T> extends GenericRequestTerminator<T, T> implements JsonApiTerminator<T> {
+public class OneCallOverviewRequester {
 
-    private final Class<T> valueType;
+    private final RequestSettings requestSettings;
 
-    public OneCall4JsonRequestTerminator(RequestSettings requestSettings, Class<T> valueType) {
-        super(requestSettings);
-        this.valueType = valueType;
+    public OneCallOverviewRequester(RequestSettings requestSettings) {
+        this.requestSettings = requestSettings;
+        this.requestSettings.appendToURL("/overview");
     }
 
-    @Override
-    public String asXML(final UnitSystem unitSystem) {
-        throw new UnsupportedOperationException("XML format not supported for One Call API 4.0.");
-    }
-
-    @Override
-    public String asHTML(final UnitSystem unitSystem) {
-        throw new UnsupportedOperationException("HTML format not supported for One Call API 4.0.");
-    }
-
-    @Override
-    protected Class<T> getValueType() {
-        return valueType;
+    public OneCallOverviewRequestCustomizer byCoordinates(@NonNull Coordinates coordinates) {
+        requestSettings.putRequestParameter(LATITUDE_PARAM, String.valueOf(coordinates.getLatitude()));
+        requestSettings.putRequestParameter(LONGITUDE_PARAM, String.valueOf(coordinates.getLongitude()));
+        return new OneCallOverviewRequestCustomizer(requestSettings);
     }
 }

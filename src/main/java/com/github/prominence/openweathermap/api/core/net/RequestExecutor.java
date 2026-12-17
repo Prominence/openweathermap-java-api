@@ -63,6 +63,7 @@ public final class RequestExecutor {
     private String getResponse(String url, Method httpMethod) {
         final HttpClient httpClient = requestSettings.getApiConfiguration().getHttpClient();
         httpClient.setTimeoutSettings(requestSettings.getTimeoutSettings());
+        httpClient.setRequestHeaders(requestSettings.getRequestHeaders());
 
         if (httpMethod == Method.GET) {
             return httpClient.executeGetRequest(url);

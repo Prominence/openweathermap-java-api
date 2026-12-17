@@ -26,6 +26,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.github.prominence.openweathermap.api.deserializer.EpochSecondsDeserializer;
+import com.github.prominence.openweathermap.api.deserializer.FlexiblePrecipitationAmountDeserializer;
 import com.github.prominence.openweathermap.api.deserializer.PercentageZeroToOneDeserializer;
 import com.github.prominence.openweathermap.api.deserializer.RequiredPercentageDeserializer;
 import com.github.prominence.openweathermap.api.deserializer.TemperatureValueDeserializer;
@@ -95,8 +96,10 @@ public class OneCall4Daily {
     @JsonDeserialize(using = PercentageZeroToOneDeserializer.class)
     @JsonProperty("pop")
     private Integer probabilityOfPrecipitation;
+    @JsonDeserialize(using = FlexiblePrecipitationAmountDeserializer.class)
     @JsonProperty("rain")
     private BigDecimal rain;
+    @JsonDeserialize(using = FlexiblePrecipitationAmountDeserializer.class)
     @JsonProperty("snow")
     private BigDecimal snow;
     @JsonProperty("uvi")

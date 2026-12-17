@@ -42,4 +42,13 @@ public class ApiTest {
     protected static OpenWeatherMapClient getClient() {
         return client;
     }
+
+    protected static boolean isLiveApiEnabled() {
+        final String key = System.getenv(OPENWEATHER_API_KEY);
+        return key != null && !key.isBlank();
+    }
+
+    protected static boolean isOneCallLiveEnabled() {
+        return System.getenv(RUN_ONE_CALL) != null;
+    }
 }

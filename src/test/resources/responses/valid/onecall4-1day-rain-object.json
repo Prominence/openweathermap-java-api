@@ -1,0 +1,41 @@
+{
+  "lat": 51.5,
+  "lon": -0.1,
+  "timezone": "Europe/London",
+  "timezone_offset": 3600,
+  "data": [
+    {
+      "dt": 1777460400,
+      "temp": {
+        "day": 288.16,
+        "min": 280.7,
+        "max": 290.05,
+        "night": 285.7,
+        "eve": 289.38,
+        "morn": 282.78
+      },
+      "feels_like": {
+        "day": 286.89,
+        "night": 284.58,
+        "eve": 288.31,
+        "morn": 279.89
+      },
+      "pressure": 1024,
+      "humidity": 45,
+      "clouds": 0,
+      "pop": 0.2,
+      "rain": {
+        "1h": 1.5
+      },
+      "snow": 2.25,
+      "weather": [
+        {
+          "id": 501,
+          "main": "Rain",
+          "description": "moderate rain",
+          "icon": "10d"
+        }
+      ]
+    }
+  ]
+}

@@ -36,6 +36,7 @@ import com.github.prominence.openweathermap.api.model.onecall.v4.OneCall4DailyRe
 import com.github.prominence.openweathermap.api.model.onecall.v4.OneCall4FifteenMinuteResponse;
 import com.github.prominence.openweathermap.api.model.onecall.v4.OneCall4HourlyResponse;
 import com.github.prominence.openweathermap.api.model.onecall.v4.OneCall4MinutelyResponse;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
@@ -43,7 +44,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -176,6 +179,165 @@ public class OneCall4IntegrationTest extends ApiTest {
         assertNotNull(response.getData().get(0).getMoonPhase());
         assertTrue(response.hasNext());
         assertTrue(response.hasPrev());
+    }
+
+    @Test
+    public void daily_acceptsRainAsObjectOrNumber() throws IOException {
+        final OneCall4DailyResponse response = clientWithFixture("/responses/valid/onecall4-1day-rain-object.json")
+                .oneCall4()
+                .daily()
+                .byCoordinates(LONDON)
+                .count(10)
+                .retrieve()
+                .asJava();
+
+        assertEquals(0, new BigDecimal("1.5").compareTo(response.getData().get(0).getRain()));
+        assertEquals(0, new BigDecimal("2.25").compareTo(response.getData().get(0).getSnow()));
+    }
+
+    @Test
+    public void daily_countParamInUrl() throws IOException {
+        final HttpClient httpClient = mock(HttpClient.class);
+        final ArgumentCaptor<String> urlCaptor = ArgumentCaptor.forClass(String.class);
+        when(httpClient.executeGetRequest(urlCaptor.capture())).thenReturn("{}");
+        final ApiConfiguration configuration = ApiConfiguration.builder().apiKey("apiKeyValue").httpClient(httpClient).build();
+
+        new OpenWeatherMapClient(configuration)
+                .oneCall4()
+                .daily()
+                .byCoordinates(LONDON)
+                .count(10)
+                .retrieve()
+                .asJava();
+
+        assertTrue(urlCaptor.getValue().contains("cnt=10"));
+    }
+
+    @Test
+    public void pages_collectNext() throws IOException {
+        final OneCall4DailyResponse first = clientWithFixture("/responses/valid/onecall4-1day.json")
+                .oneCall4()
+                .daily()
+                .byCoordinates(LONDON)
+                .retrieve()
+                .asJava();
+
+        final AtomicInteger fetches = new AtomicInteger();
+        final List<OneCall4DailyResponse> pages = OneCall4Pages.collectNext(first, url -> {
+            fetches.incrementAndGet();
+            try {
+                return clientWithFixture("/responses/valid/onecall4-1day-rain-object.json")
+                        .oneCall4()
+                        .daily()
+                        .byPaginationUrl(url)
+                        .retrieve()
+                        .asJava();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }, 2);
+
+        assertEquals(2, pages.size());
+        assertEquals(1, fetches.get());
+        assertFalse(pages.get(1).hasNext());
+    }
+
+    @Test
+    public void live_current_ok() {
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Api key is not set, skip.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
+
+        final OneCall4CurrentResponse response = getClient()
+                .oneCall4()
+                .current()
+                .byCoordinates(LONDON)
+                .language(Language.ENGLISH)
+                .retrieve()
+                .asJava(UnitSystem.METRIC);
+
+        assertNotNull(response.getCurrent());
+        assertNotNull(response.getCurrent().getTemperature());
+        assertNotNull(response.getTimezone());
+    }
+
+    @Test
+    public void live_timelines_and_pagination_ok() {
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Api key is not set, skip.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
+
+        final OneCall4MinutelyResponse minutely = getClient()
+                .oneCall4()
+                .minutely()
+                .byCoordinates(LONDON)
+                .retrieve()
+                .asJava();
+        assertNotNull(minutely.getData());
+        assertFalse(minutely.getData().isEmpty());
+
+        final OneCall4FifteenMinuteResponse fifteen = getClient()
+                .oneCall4()
+                .fifteenMinutes()
+                .byCoordinates(LONDON)
+                .retrieve()
+                .asJava(UnitSystem.METRIC);
+        assertNotNull(fifteen.getData());
+        assertFalse(fifteen.getData().isEmpty());
+
+        final OneCall4HourlyResponse hourly = getClient()
+                .oneCall4()
+                .hourly()
+                .byCoordinates(LONDON)
+                .retrieve()
+                .asJava(UnitSystem.METRIC);
+        assertNotNull(hourly.getData());
+        assertFalse(hourly.getData().isEmpty());
+
+        OneCall4DailyResponse daily = getClient()
+                .oneCall4()
+                .daily()
+                .byCoordinates(LONDON)
+                .retrieve()
+                .asJava(UnitSystem.METRIC);
+        assertNotNull(daily.getData());
+        assertFalse(daily.getData().isEmpty());
+
+        if (daily.hasNext()) {
+            daily = getClient()
+                    .oneCall4()
+                    .daily()
+                    .byPaginationUrl(daily.getNextUrl())
+                    .retrieve()
+                    .asJava(UnitSystem.METRIC);
+            assertNotNull(daily.getData());
+            assertFalse(daily.getData().isEmpty());
+        }
+    }
+
+    @Test
+    public void live_alert_ok_whenPresent() {
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Api key is not set, skip.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
+
+        final OneCall4CurrentResponse current = getClient()
+                .oneCall4()
+                .current()
+                .byCoordinates(LONDON)
+                .retrieve()
+                .asJava();
+
+        Assumptions.assumeTrue(
+                current.getCurrent() != null && !current.getCurrent().getAlertIdsOrEmpty().isEmpty(),
+                "No alerts for London right now, skip alert live check.");
+
+        final String alertId = current.getCurrent().getAlertIdsOrEmpty().get(0);
+        final OneCall4Alert alert = getClient()
+                .oneCall4()
+                .alert(alertId)
+                .retrieve()
+                .asJava();
+
+        assertNotNull(alert.getId());
+        assertNotNull(alert.getSenderName());
     }
 
     @Test

@@ -36,6 +36,9 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -43,10 +46,21 @@ public class HttpURLConnectionBasedHttpClient implements HttpClient {
     private static final Logger logger = LoggerFactory.getLogger(HttpURLConnectionBasedHttpClient.class);
 
     private TimeoutSettings timeoutSettings;
+    private Map<String, String> requestHeaders = Collections.emptyMap();
 
     @Override
     public void setTimeoutSettings(TimeoutSettings timeoutSettings) {
         this.timeoutSettings = timeoutSettings;
+    }
+
+    @Override
+    public void setRequestHeaders(Map<String, String> headers) {
+        this.requestHeaders = headers != null ? new HashMap<>(headers) : Collections.emptyMap();
+    }
+
+    @Override
+    public Map<String, String> getRequestHeaders() {
+        return requestHeaders;
     }
 
     @Override
@@ -115,6 +129,7 @@ public class HttpURLConnectionBasedHttpClient implements HttpClient {
         connection.setRequestMethod(method.name());
         connection.setRequestProperty("Content-Type", "application/json; utf-8");
         connection.setRequestProperty("Accept", "application/json");
+        requestHeaders.forEach(connection::setRequestProperty);
         addOptionalBodyContent(connection, body);
     }
 

@@ -63,6 +63,7 @@ This matches OpenWeatherMap guidance: weather/forecast calls use `lat`/`lon`; bu
 |---|---|
 | `.oneCall()` → API 2.5 | deprecated; prefer `.oneCall4()` |
 | `.oneCall3()` → API 3.0 | still available but **deprecated** (OWM deprecates 3.0); prefer `.oneCall4()` |
+| — | 3.0 also: `.daySummary()`, `.overview()`, `.assistant()` |
 | — | `.oneCall4()` → API 4.0 (current / timelines / alert + pagination) |
 | `CurrentWeatherData` | 3.0: `OneCallCurrentForecast`; 4.0: `OneCall4CurrentResponse` etc. |
 | `.byCoordinate(...)` | `.byCoordinates(...)` |

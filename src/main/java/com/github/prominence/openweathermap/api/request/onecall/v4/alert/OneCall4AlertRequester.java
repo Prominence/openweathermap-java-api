@@ -26,8 +26,8 @@ import com.github.prominence.openweathermap.api.model.onecall.v4.OneCall4Alert;
 import com.github.prominence.openweathermap.api.request.RequestSettings;
 import com.github.prominence.openweathermap.api.request.generic.JsonApiTerminator;
 import com.github.prominence.openweathermap.api.request.generic.JsonAsyncApiTerminator;
-import com.github.prominence.openweathermap.api.request.onecall.v4.OneCall4JsonAsyncRequestTerminator;
-import com.github.prominence.openweathermap.api.request.onecall.v4.OneCall4JsonRequestTerminator;
+import com.github.prominence.openweathermap.api.request.onecall.OneCallJsonAsyncRequestTerminator;
+import com.github.prominence.openweathermap.api.request.onecall.OneCallJsonRequestTerminator;
 import lombok.NonNull;
 
 import java.net.URLEncoder;
@@ -47,10 +47,10 @@ public class OneCall4AlertRequester {
     }
 
     public JsonApiTerminator<OneCall4Alert> retrieve() {
-        return new OneCall4JsonRequestTerminator<>(requestSettings, OneCall4Alert.class);
+        return new OneCallJsonRequestTerminator<>(requestSettings, OneCall4Alert.class);
     }
 
     public JsonAsyncApiTerminator<OneCall4Alert> retrieveAsync() {
-        return new OneCall4JsonAsyncRequestTerminator<>(requestSettings, OneCall4Alert.class);
+        return new OneCallJsonAsyncRequestTerminator<>(requestSettings, OneCall4Alert.class);
     }
 }

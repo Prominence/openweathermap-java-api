@@ -166,6 +166,12 @@ if (daily.hasNext()) {
             .asJava();
 }
 
+// or collect several next pages:
+List<OneCall4DailyResponse> pages = OneCall4Pages.collectNext(
+        daily,
+        url -> client.oneCall4().daily().byPaginationUrl(url).retrieve().asJava(),
+        5);
+
 OneCall4Alert alert = client
         .oneCall4()
         .alert("8B46C632-DCA7-44D7-8BDF-02445621BAFF")
@@ -173,7 +179,7 @@ OneCall4Alert alert = client
         .asJava();
 ```
 
-Also: `.minutely()`, `.fifteenMinutes()`, `.hourly()`.
+Also: `.minutely()`, `.fifteenMinutes()`, `.hourly()`, timeline `.start(...)` / `.count(...)`.
 
 #### One Call API 3 (deprecated)
 
@@ -189,13 +195,38 @@ OneCallCurrentForecast forecast = client
 String daySummary = forecast.getDailyForecast().get(0).getSummary();
 ```
 
-Historical:
+Historical / day summary / overview / AI assistant:
 
 ```java
 client.oneCall3()
         .historical()
         .byCoordinateAndTimestamp(new Coordinates(53.54, 27.34), 1609459200L)
         .retrieve()
+        .asJava();
+
+OneCallDaySummary aggregated = client.oneCall3()
+        .daySummary()
+        .byCoordinatesAndDate(new Coordinates(39.1, -94.58), LocalDate.of(2020, 3, 4))
+        .timezone("+02:00")
+        .retrieve()
+        .asJava();
+
+OneCallWeatherOverview overview = client.oneCall3()
+        .overview()
+        .byCoordinates(new Coordinates(51.5, -0.1))
+        .date(LocalDate.now())
+        .retrieve()
+        .asJava(UnitSystem.METRIC);
+
+OneCallAssistantResponse chat = client.oneCall3()
+        .assistant()
+        .prompt("What's the weather in London?")
+        .asJava();
+
+chat = client.oneCall3()
+        .assistant()
+        .session(chat.getSessionId())
+        .prompt("Do I need a hat?")
         .asJava();
 ```
 

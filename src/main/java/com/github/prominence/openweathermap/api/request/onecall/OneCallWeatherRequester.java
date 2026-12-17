@@ -24,11 +24,15 @@ package com.github.prominence.openweathermap.api.request.onecall;
 
 import com.github.prominence.openweathermap.api.request.RequestSettings;
 import com.github.prominence.openweathermap.api.request.generic.GenericRequester;
+import com.github.prominence.openweathermap.api.request.onecall.assistant.OneCallAssistantRequester;
 import com.github.prominence.openweathermap.api.request.onecall.current.OneCallCurrentWeatherRequester;
 import com.github.prominence.openweathermap.api.request.onecall.historical.OneCallHistoricalWeatherRequester;
+import com.github.prominence.openweathermap.api.request.onecall.overview.OneCallOverviewRequester;
+import com.github.prominence.openweathermap.api.request.onecall.summary.OneCallDaySummaryRequester;
 
 /**
- * The type One call weather requester.
+ * One Call API 3.0 requester
+ * (<a href="https://openweathermap.org/api/one-call-3">documentation</a>).
  */
 public class OneCallWeatherRequester extends GenericRequester<OneCallWeatherRequester> {
 
@@ -48,5 +52,27 @@ public class OneCallWeatherRequester extends GenericRequester<OneCallWeatherRequ
 
     public OneCallHistoricalWeatherRequester historical() {
         return new OneCallHistoricalWeatherRequester(requestSettings);
+    }
+
+    /**
+     * Daily aggregation for a single date ({@code /day_summary}).
+     */
+    public OneCallDaySummaryRequester daySummary() {
+        return new OneCallDaySummaryRequester(requestSettings);
+    }
+
+    /**
+     * Human-readable weather overview for today/tomorrow ({@code /overview}).
+     */
+    public OneCallOverviewRequester overview() {
+        return new OneCallOverviewRequester(requestSettings);
+    }
+
+    /**
+     * AI Weather Assistant ({@code POST /assistant/session}).
+     * Assistant auth uses {@code X-Api-Key}; underlying One Call weather fetches still count toward quota.
+     */
+    public OneCallAssistantRequester assistant() {
+        return new OneCallAssistantRequester(requestSettings);
     }
 }

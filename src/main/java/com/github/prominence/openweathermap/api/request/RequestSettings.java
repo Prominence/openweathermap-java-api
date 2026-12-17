@@ -43,6 +43,8 @@ public class RequestSettings {
     public static final String START_PARAM = "start";
     public static final String END_PARAM = "end";
     public static final String DATE_TIME_PARAM = "dt";
+    public static final String DATE_PARAM = "date";
+    public static final String TIMEZONE_PARAM = "tz";
     public static final String QUERY_VALUE_PARAM = "q";
     public static final String ZIP_PARAM = "zip";
     public static final String COUNT_PARAM = "cnt";
@@ -50,6 +52,7 @@ public class RequestSettings {
     private TimeoutSettings timeoutSettings;
 
     private final Map<String, String> requestParameters = new HashMap<>(8);
+    private final Map<String, String> requestHeaders = new HashMap<>(4);
 
     private final StringBuilder urlAppenderBuilder = new StringBuilder();
     private final ApiConfiguration apiConfiguration;
@@ -110,6 +113,14 @@ public class RequestSettings {
 
     public Map<String, String> getRequestParameters() {
         return requestParameters;
+    }
+
+    public void putRequestHeader(String key, String value) {
+        this.requestHeaders.put(key, value);
+    }
+
+    public Map<String, String> getRequestHeaders() {
+        return requestHeaders;
     }
 
     public void appendToURL(String appendix) {

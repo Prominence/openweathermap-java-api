@@ -36,7 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class CurrentWeatherIntegrationTest extends ApiTest {
     @Test
     public void whenGetSingleCurrentWeatherByCoordinateRequestAsJava_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
         final CurrentWeather weather = getClient()
                 .currentWeather()
                 .withTimeoutSettings(new TimeoutSettings(3000, 3000))
@@ -57,7 +57,7 @@ public class CurrentWeatherIntegrationTest extends ApiTest {
 
     @Test
     public void whenGetSingleCurrentWeatherByCoordinateRequestAsJSON_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
         final String weatherJson = getClient()
                 .currentWeather()
                 .byCoordinates(new Coordinates(5, 5))
@@ -69,7 +69,7 @@ public class CurrentWeatherIntegrationTest extends ApiTest {
 
     @Test
     public void whenGetSingleCurrentWeatherByCoordinateRequestAsXML_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
         final String weatherXml = getClient()
                 .currentWeather()
                 .byCoordinates(new Coordinates(5, 5))
@@ -81,7 +81,7 @@ public class CurrentWeatherIntegrationTest extends ApiTest {
 
     @Test
     public void whenGetSingleCurrentWeatherByCoordinateRequestAsHTML_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
         final String weatherHtml = getClient()
                 .currentWeather()
                 .byCoordinates(new Coordinates(5, 5))

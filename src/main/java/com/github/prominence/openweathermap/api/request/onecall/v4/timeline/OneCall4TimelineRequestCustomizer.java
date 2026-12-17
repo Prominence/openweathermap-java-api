@@ -27,9 +27,10 @@ import com.github.prominence.openweathermap.api.model.onecall.v4.OneCall4Timelin
 import com.github.prominence.openweathermap.api.request.RequestSettings;
 import com.github.prominence.openweathermap.api.request.generic.JsonApiTerminator;
 import com.github.prominence.openweathermap.api.request.generic.JsonAsyncApiTerminator;
-import com.github.prominence.openweathermap.api.request.onecall.v4.OneCall4JsonAsyncRequestTerminator;
-import com.github.prominence.openweathermap.api.request.onecall.v4.OneCall4JsonRequestTerminator;
+import com.github.prominence.openweathermap.api.request.onecall.OneCallJsonAsyncRequestTerminator;
+import com.github.prominence.openweathermap.api.request.onecall.OneCallJsonRequestTerminator;
 
+import static com.github.prominence.openweathermap.api.request.RequestSettings.COUNT_PARAM;
 import static com.github.prominence.openweathermap.api.request.RequestSettings.START_PARAM;
 
 /**
@@ -61,11 +62,22 @@ public class OneCall4TimelineRequestCustomizer<R extends OneCall4TimelineRespons
         return this;
     }
 
+    /**
+     * Optional page size hint ({@code cnt}), as used in OWM pagination URLs.
+     */
+    public OneCall4TimelineRequestCustomizer<R> count(int cnt) {
+        if (cnt < 1) {
+            throw new IllegalArgumentException("cnt must be >= 1");
+        }
+        requestSettings.putRequestParameter(COUNT_PARAM, String.valueOf(cnt));
+        return this;
+    }
+
     public JsonApiTerminator<R> retrieve() {
-        return new OneCall4JsonRequestTerminator<>(requestSettings, responseType);
+        return new OneCallJsonRequestTerminator<>(requestSettings, responseType);
     }
 
     public JsonAsyncApiTerminator<R> retrieveAsync() {
-        return new OneCall4JsonAsyncRequestTerminator<>(requestSettings, responseType);
+        return new OneCallJsonAsyncRequestTerminator<>(requestSettings, responseType);
     }
 }

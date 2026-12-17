@@ -20,22 +20,34 @@
  * SOFTWARE.
  */
 
-package com.github.prominence.openweathermap.api.request.onecall.v4;
+package com.github.prominence.openweathermap.api.model.onecall.overview;
 
-import com.github.prominence.openweathermap.api.request.RequestSettings;
-import com.github.prominence.openweathermap.api.request.generic.GenericAsyncRequestTerminator;
-import com.github.prominence.openweathermap.api.request.generic.JsonAsyncApiTerminator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.github.prominence.openweathermap.api.model.generic.location.Coordinates;
+import lombok.Data;
 
 /**
- * Async JSON terminator for One Call 4.0 endpoints.
- *
- * @param <T> response type
+ * AI weather overview from One Call 3.0 {@code /overview}.
  */
-public class OneCall4JsonAsyncRequestTerminator<T>
-        extends GenericAsyncRequestTerminator<T, T>
-        implements JsonAsyncApiTerminator<T> {
+@Data
+public class OneCallWeatherOverview {
 
-    public OneCall4JsonAsyncRequestTerminator(RequestSettings requestSettings, Class<T> valueType) {
-        super(new OneCall4JsonRequestTerminator<>(requestSettings, valueType));
+    @JsonProperty("lat")
+    private double latitude;
+    @JsonProperty("lon")
+    private double longitude;
+    @JsonProperty("tz")
+    private String timezoneOffset;
+    @JsonProperty("date")
+    private String date;
+    @JsonProperty("units")
+    private String units;
+    @JsonProperty("weather_overview")
+    private String weatherOverview;
+
+    @JsonIgnore
+    public Coordinates getCoordinates() {
+        return new Coordinates(latitude, longitude);
     }
 }

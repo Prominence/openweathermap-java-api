@@ -49,8 +49,8 @@ import static org.mockito.Mockito.when;
 public class HistoricalWeatherOneCallIntegrationTest extends ApiTest {
     @Test
     public void whenRetrieveHistoricalOneCallResponseAsJava_thenOk() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        Assumptions.assumeTrue(System.getenv(RUN_ONE_CALL) != null, "Skipping one-call API calls.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
         final OneCallHistoricalWeather historicalWeatherData = getClient()
                 .oneCall()
                 .historical()
@@ -64,8 +64,8 @@ public class HistoricalWeatherOneCallIntegrationTest extends ApiTest {
 
     @Test
     public void whenRetrieveHistoricalOneCallResponseAsJSON_thenOk() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        Assumptions.assumeTrue(System.getenv(RUN_ONE_CALL) != null, "Skipping one-call API calls.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
         final String responseJson = getClient()
                 .oneCall()
                 .historical()
@@ -81,8 +81,8 @@ public class HistoricalWeatherOneCallIntegrationTest extends ApiTest {
 
     @Test
     public void whenRetrieveHistoricalOneCallAsyncResponseAsJava_thenOk() throws ExecutionException, InterruptedException {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        Assumptions.assumeTrue(System.getenv(RUN_ONE_CALL) != null, "Skipping one-call API calls.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
         final CompletableFuture<OneCallHistoricalWeather> historicalWeatherDataFuture = getClient()
                 .oneCall()
                 .historical()
@@ -97,8 +97,8 @@ public class HistoricalWeatherOneCallIntegrationTest extends ApiTest {
 
     @Test
     public void whenRetrieveHistoricalOneCallAsyncResponseAsJSON_thenOk() throws ExecutionException, InterruptedException {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        Assumptions.assumeTrue(System.getenv(RUN_ONE_CALL) != null, "Skipping one-call API calls.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
         final CompletableFuture<String> responseJsonFuture = getClient()
                 .oneCall()
                 .historical()

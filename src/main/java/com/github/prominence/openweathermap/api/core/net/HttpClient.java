@@ -24,8 +24,22 @@ package com.github.prominence.openweathermap.api.core.net;
 
 import com.github.prominence.openweathermap.api.conf.TimeoutSettings;
 
+import java.util.Collections;
+import java.util.Map;
+
 public interface HttpClient {
     void setTimeoutSettings(TimeoutSettings timeoutSettings);
+
+    /**
+     * Extra HTTP headers for the next request(s). Default is a no-op for custom clients.
+     */
+    default void setRequestHeaders(Map<String, String> headers) {
+        // optional
+    }
+
+    default Map<String, String> getRequestHeaders() {
+        return Collections.emptyMap();
+    }
 
     String executeGetRequest(String url);
     String executePostRequest(String url, String body);

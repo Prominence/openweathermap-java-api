@@ -71,7 +71,7 @@ public class FiveDayThreeHourStepForecastIntegrationTest extends ApiTest {
 
     @Test
     public void whenGetForecastByCoordinatesRequestAsJava_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
         final FiveDaysThreeHoursForecast forecast = getClient()
                 .forecast5Day3HourStep()
                 .byCoordinates(new Coordinates(53.9, 27.57))
@@ -95,7 +95,7 @@ public class FiveDayThreeHourStepForecastIntegrationTest extends ApiTest {
 
     @Test
     public void whenGetForecastByCoordinatesRequestAsJSON_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
         final String forecastJson = getClient()
                 .forecast5Day3HourStep()
                 .byCoordinates(new Coordinates(53.9, 27.57))
@@ -109,7 +109,7 @@ public class FiveDayThreeHourStepForecastIntegrationTest extends ApiTest {
 
     @Test
     public void whenGetForecastByCoordinatesRequestAsXML_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
         final String forecastXml = getClient()
                 .forecast5Day3HourStep()
                 .byCoordinates(new Coordinates(53.9, 27.57))
@@ -122,7 +122,7 @@ public class FiveDayThreeHourStepForecastIntegrationTest extends ApiTest {
 
     @Test
     public void whenGetForecastByCoordinatesAsyncRequestAsJava_thenReturnNotNull() throws ExecutionException, InterruptedException {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
         final CompletableFuture<FiveDaysThreeHoursForecast> forecastFuture = getClient()
                 .forecast5Day3HourStep()
                 .byCoordinates(new Coordinates(53.9, 27.57))
@@ -137,7 +137,7 @@ public class FiveDayThreeHourStepForecastIntegrationTest extends ApiTest {
 
     @Test
     public void whenRequestForecastForInvalidLocation_thenThrowAnException() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
         assertThrows(NoDataFoundException.class, () ->
                 getClient()
                         .forecast5Day3HourStep()
