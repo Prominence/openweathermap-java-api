@@ -5,7 +5,8 @@
 ### Implemented features
 * Current weather data
 * 5 day / 3-hour forecast
-* One Call API 3 (`oneCall3()`, legacy `oneCall()` deprecated)
+* One Call API 4 (`oneCall4()`) — recommended
+* One Call API 3 (`oneCall3()`, legacy `oneCall()`) — deprecated upstream
 * Air pollution
 * Geocoding API
 * Hourly Forecast 4 days
@@ -91,7 +92,7 @@ Or explicitly: `.endpointSet(ApiEndpointSet.CHINA)` / `.endpointSet(ApiEndpointS
 Available entry points:
 * `currentWeather()`
 * `forecast5Day3HourStep()`
-* `oneCall3()` / deprecated `oneCall()`
+* `oneCall4()` / deprecated `oneCall3()` / deprecated `oneCall()`
 * `airPollution()`
 * `geocoding()`
 * `forecastHourly4Days()`
@@ -139,7 +140,42 @@ FiveDaysThreeHoursForecast forecast = client
         .asJava(UnitSystem.METRIC);
 ```
 
-#### One Call API 3
+#### One Call API 4
+
+```java
+OneCall4CurrentResponse current = client
+        .oneCall4()
+        .current()
+        .byCoordinates(new Coordinates(51.5, -0.1))
+        .language(Language.ENGLISH)
+        .retrieve()
+        .asJava(UnitSystem.METRIC);
+
+OneCall4DailyResponse daily = client
+        .oneCall4()
+        .daily()
+        .byCoordinates(new Coordinates(51.5, -0.1))
+        .retrieve()
+        .asJava();
+
+if (daily.hasNext()) {
+    daily = client.oneCall4()
+            .daily()
+            .byPaginationUrl(daily.getNextUrl())
+            .retrieve()
+            .asJava();
+}
+
+OneCall4Alert alert = client
+        .oneCall4()
+        .alert("8B46C632-DCA7-44D7-8BDF-02445621BAFF")
+        .retrieve()
+        .asJava();
+```
+
+Also: `.minutely()`, `.fifteenMinutes()`, `.hourly()`.
+
+#### One Call API 3 (deprecated)
 
 ```java
 OneCallCurrentForecast forecast = client

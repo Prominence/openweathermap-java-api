@@ -1,0 +1,19 @@
+{
+  "lat": 51.5,
+  "lon": -0.1,
+  "timezone": "Europe/London",
+  "timezone_offset": 3600,
+  "data": [
+    {
+      "dt": 1777451940,
+      "precipitation": 0,
+      "alerts": [
+        "8B46C632-DCA7-44D7-8BDF-02445621BAFF"
+      ]
+    },
+    {
+      "dt": 1777452000,
+      "precipitation": 0.12
+    }
+  ]
+}

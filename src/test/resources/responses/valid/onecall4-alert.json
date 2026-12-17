@@ -1,0 +1,20 @@
+{
+  "id": "2.49.0.0.250.0.FR.20260827100603.644023:FR615:a512b287066f8f19b5b02accccec835d",
+  "sender_name": "METEO-FRANCE",
+  "event": "Thunderstorm",
+  "start": 1787817940,
+  "end": 1787868000,
+  "description": [
+    {
+      "language": "fr-FR",
+      "description": "Des phenomenes habituels dans la region."
+    },
+    {
+      "language": "en-GB",
+      "description": "Moderate damages may occur, especially in vulnerable or in exposed areas."
+    }
+  ],
+  "tags": [
+    "Thunderstorm"
+  ]
+}

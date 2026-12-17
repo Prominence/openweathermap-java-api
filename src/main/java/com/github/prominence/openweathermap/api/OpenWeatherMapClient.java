@@ -33,6 +33,7 @@ import com.github.prominence.openweathermap.api.request.forecast.free.FiveDayThr
 import com.github.prominence.openweathermap.api.request.forecast.hourly.FourDaysHourlyForecastRequester;
 import com.github.prominence.openweathermap.api.request.geocoding.GeocodingRequester;
 import com.github.prominence.openweathermap.api.request.onecall.OneCallWeatherRequester;
+import com.github.prominence.openweathermap.api.request.onecall.v4.OneCall4WeatherRequester;
 import com.github.prominence.openweathermap.api.request.radiation.SolarRadiationRequester;
 import com.github.prominence.openweathermap.api.request.roadrisk.RoadRiskRequester;
 import com.github.prominence.openweathermap.api.request.weather.CurrentWeatherRequester;
@@ -100,7 +101,7 @@ public class OpenWeatherMapClient {
      * To get information about current weather, minute forecast for 1 hour, hourly forecast for 48 hours, daily forecast for 7 days and government weather alerts.
      *
      * @return requester for retrieving one call weather information.
-     * @deprecated use {@link #oneCall3()} instead
+     * @deprecated use {@link #oneCall4()} for new integrations; {@link #oneCall3()} remains for the deprecated 3.0 API
      */
     @SubscriptionAvailability(plans = ALL)
     @Deprecated
@@ -109,19 +110,32 @@ public class OpenWeatherMapClient {
     }
 
     /**
-     * One Call 3 API <a href="https://openweathermap.org/api/one-call-3">API</a>.
-     * Includes a weather summary statement in addition to the information provided by the legacy One Call API.
+     * One Call API 3.0 <a href="https://openweathermap.org/api/one-call-3">documentation</a>.
+     * OpenWeather has marked One Call 3.0 as deprecated in favour of One Call 4.0; prefer {@link #oneCall4()} for new work.
+     * Both versions share the same One Call subscription / call quota.
      *
-     * Please note, that One Call API 3.0 is included in the "One Call by Call" subscription only.
-     * This separate subscription includes 1,000 calls/day for free and allows you to pay only for the number of API calls made to this product.
-     * Please note, that you do not need to subscribe to any other OpenWeather subscription plans to get access to the One Call API 3.0.
-     * Please find more details on the pricing page and FAQ or ask Ulla, OpenWeather AI assistant.
-     *
-     * @return requester for retrieving one call weather information for the OneCall 3 API.
+     * @return requester for One Call API 3.0
+     * @deprecated prefer {@link #oneCall4()}
      */
     @SubscriptionAvailability(plans = SPECIAL)
+    @Deprecated
     public OneCallWeatherRequester oneCall3() {
         return new OneCallWeatherRequester(getRequestSettings());
+    }
+
+    /**
+     * One Call API 4.0 <a href="https://openweathermap.org/api/one-call-4">documentation</a>.
+     * Separate endpoints for current weather, 1-minute / 15-minute / hourly / daily timelines, and alert details.
+     * Timeline responses may include absolute {@code next}/{@code prev} URLs for pagination
+     * (use {@code .byPaginationUrl(...)} on the matching timeline requester).
+     *
+     * Included in the One Call API subscription only (shared quota with 3.0).
+     *
+     * @return requester for One Call API 4.0
+     */
+    @SubscriptionAvailability(plans = SPECIAL)
+    public OneCall4WeatherRequester oneCall4() {
+        return new OneCall4WeatherRequester(getRequestSettings());
     }
 
     /**

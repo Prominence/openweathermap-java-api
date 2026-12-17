@@ -45,6 +45,10 @@ public final class RequestExecutor {
     }
 
     public String getResponse(ApiVariant variant, Method httpMethod) {
+        final String absoluteUrl = requestSettings.getAbsoluteRequestUrl();
+        if (absoluteUrl != null && !absoluteUrl.isBlank()) {
+            return getResponse(absoluteUrl, httpMethod);
+        }
         return getResponse(selectRequestUrl(variant), httpMethod);
     }
 

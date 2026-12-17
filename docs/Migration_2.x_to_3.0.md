@@ -59,13 +59,14 @@ This matches OpenWeatherMap guidance: weather/forecast calls use `lat`/`lon`; bu
 
 ## One Call
 
-| 2.x | 3.0 |
+| 2.x | 3.0 line |
 |---|---|
-| `.oneCall()` → API 2.5 | deprecated; prefer `.oneCall3()` |
-| `.oneCall3()` → API 3.0 | `.oneCall3()` (default path is already 3.0) |
-| `CurrentWeatherData` | `OneCallCurrentForecast` |
+| `.oneCall()` → API 2.5 | deprecated; prefer `.oneCall4()` |
+| `.oneCall3()` → API 3.0 | still available but **deprecated** (OWM deprecates 3.0); prefer `.oneCall4()` |
+| — | `.oneCall4()` → API 4.0 (current / timelines / alert + pagination) |
+| `CurrentWeatherData` | 3.0: `OneCallCurrentForecast`; 4.0: `OneCall4CurrentResponse` etc. |
 | `.byCoordinate(...)` | `.byCoordinates(...)` |
-| daily `summary` | available via `getDailyForecast().get(n).getSummary()` |
+| daily `summary` | 3.0 only: `getDailyForecast().get(n).getSummary()` |
 
 ## Air pollution / forecasts
 
@@ -101,5 +102,5 @@ Manual JSON mappers were replaced with Jackson annotations + dedicated deseriali
 2. Replace client construction and timeout setup.
 3. Replace `Coordinate` with `Coordinates`.
 4. Fix current-weather call chains (`single()` removed).
-5. Switch One Call callers to `oneCall3()` and new model types.
+5. Prefer `oneCall4()` for new One Call integrations; migrate existing `oneCall3()` callers when ready.
 6. Re-run integration tests against a real API key where you rely on live responses.

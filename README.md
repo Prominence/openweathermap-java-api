@@ -11,7 +11,7 @@ Java API for OpenWeatherMap services.
 Free:
 * Current weather data
 * 5 day / 3-hour forecast
-* One Call API 3
+* One Call API 4 (recommended); One Call API 3 deprecated
 * Air pollution
 * Geocoding API
 

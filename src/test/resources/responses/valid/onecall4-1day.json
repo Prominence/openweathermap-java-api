@@ -1,0 +1,49 @@
+{
+  "lat": 51.5,
+  "lon": -0.1,
+  "timezone": "Europe/London",
+  "timezone_offset": 3600,
+  "data": [
+    {
+      "dt": 1777460400,
+      "sunrise": 1777437375,
+      "sunset": 1777490344,
+      "moonrise": 1777482960,
+      "moonset": 1777433400,
+      "moon_phase": 0.43,
+      "temp": {
+        "day": 288.16,
+        "min": 280.7,
+        "max": 290.05,
+        "night": 285.7,
+        "eve": 289.38,
+        "morn": 282.78
+      },
+      "feels_like": {
+        "day": 286.89,
+        "night": 284.58,
+        "eve": 288.31,
+        "morn": 279.89
+      },
+      "pressure": 1024,
+      "humidity": 45,
+      "dew_point": 276.33,
+      "wind_speed": 8.35,
+      "wind_deg": 76,
+      "wind_gust": 15.34,
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "sky is clear",
+          "icon": "01d"
+        }
+      ],
+      "clouds": 0,
+      "pop": 0,
+      "uvi": 4.82
+    }
+  ],
+  "prev": "https://api.openweathermap.org/data/4.0/onecall/timeline/1day?cnt=10&lat=51.5000&lon=-0.1000&start=1776596400&appid=apiKeyValue",
+  "next": "https://api.openweathermap.org/data/4.0/onecall/timeline/1day?cnt=10&lat=51.5000&lon=-0.1000&start=1778324400&appid=apiKeyValue"
+}

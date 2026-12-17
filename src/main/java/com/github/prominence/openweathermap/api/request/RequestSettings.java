@@ -57,6 +57,11 @@ public class RequestSettings {
     private Language language = Language.ENGLISH;
     private UnitSystem unitSystem = UnitSystem.STANDARD;
     private Object requestPayload;
+    /**
+     * When set, {@link com.github.prominence.openweathermap.api.core.net.RequestExecutor}
+     * uses this URL as-is (e.g. One Call 4.0 {@code next}/{@code prev} pagination links).
+     */
+    private String absoluteRequestUrl;
 
     public RequestSettings(ApiConfiguration apiConfiguration) {
         this.apiConfiguration = apiConfiguration;
@@ -125,5 +130,13 @@ public class RequestSettings {
 
     public void setPayloadObject(Object payload) {
         this.requestPayload = payload;
+    }
+
+    public String getAbsoluteRequestUrl() {
+        return absoluteRequestUrl;
+    }
+
+    public void setAbsoluteRequestUrl(String absoluteRequestUrl) {
+        this.absoluteRequestUrl = absoluteRequestUrl;
     }
 }
