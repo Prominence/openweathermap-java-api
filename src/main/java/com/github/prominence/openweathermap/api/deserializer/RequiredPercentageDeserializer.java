@@ -33,8 +33,7 @@ public class RequiredPercentageDeserializer extends JsonDeserializer<Integer> {
     @Override
     public Integer deserialize(JsonParser parser, DeserializationContext context) throws IOException {
         return Optional.ofNullable(parser.readValueAs(Integer.class))
-                .filter(v -> v <= 100)
-                .filter(v -> v >= 0)
+                .map(v -> Math.max(0, Math.min(100, v)))
                 .orElseThrow(() -> new IllegalArgumentException("Invalid data found for percentage"));
     }
 }

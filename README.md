@@ -5,7 +5,7 @@ Java API for OpenWeatherMap services.
 Free: 
 * Current weather data
 * 5 day / 3-hour forecast
-* One Call API
+* One Call API / One Call API 3
 * Air pollution
 * Geocoding API
 
@@ -94,6 +94,9 @@ repositories {
 * [OpenWeatherMap Java API - 2.1.1](docs/Release_2.1.1.md)
 * [OpenWeatherMap Java API - 2.2.0](docs/Release_2.2.0.md)
 * [OpenWeatherMap Java API - 2.3.0](docs/Release_2.3.0.md)
+* [OpenWeatherMap Java API - 2.4.0](docs/Release_2.4.0.md)
+* [OpenWeatherMap Java API - 2.4.1](docs/Release_2.4.1.md)
+* [OpenWeatherMap Java API - 2.4.2](docs/Release_2.4.2.md)
 * [OpenWeatherMap Java API - SNAPSHOT](docs/SNAPSHOT.md)
 
 ### License

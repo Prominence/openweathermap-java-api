@@ -69,7 +69,7 @@ public class CurrentWeatherOneCallIntegrationTest extends ApiTest {
                 .asJava();
 
         //then
-        assertEquals("https://api.openweathermap.org/data/3.0/onecall?mode=json&appid=apiKeyValue&lon=27.34&exclude=current,minutely&units=standard&lang=en&lat=53.54", urlCaptor.getValue());
+        assertEquals("https://api.openweathermap.org/data/3.0/onecall?mode=json&appid=apiKeyValue&lon=27.34&exclude=current%2Cminutely&units=standard&lang=en&lat=53.54", urlCaptor.getValue());
     }
 
     @Test

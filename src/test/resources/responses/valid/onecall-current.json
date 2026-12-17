@@ -98,7 +98,8 @@
       "clouds": 56,
       "pop": 0.2,
       "rain": 0.62,
-      "uvi": 1.93
+      "uvi": 1.93,
+      "summary": "Expect a day of partly cloudy with a chance of rain"
     }
   ],
   "alerts": [

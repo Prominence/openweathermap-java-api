@@ -109,4 +109,11 @@ public interface OneCallDailyWeather extends TimeAware {
      * @return pressure
      */
     SeaLevelAtmosphericPressure getAtmosphericPressure();
+
+    /**
+     * Human-readable weather summary for the day (One Call API 3.0).
+     *
+     * @return summary text, or {@code null} if not provided
+     */
+    String getSummary();
 }

@@ -90,9 +90,27 @@ public class OpenWeatherMapClient {
      * To get information about current weather, minute forecast for 1 hour, hourly forecast for 48 hours, daily forecast for 7 days and government weather alerts.
      *
      * @return requester for retrieving one call weather information.
+     * @deprecated use {@link #oneCall3()} instead
      */
     @SubscriptionAvailability(plans = ALL)
+    @Deprecated
     public OneCallWeatherRequester oneCall() {
+        return oneCall3();
+    }
+
+    /**
+     * One Call 3 API <a href="https://openweathermap.org/api/one-call-3">API</a>.
+     * Includes a weather summary statement in addition to the information provided by the legacy One Call API.
+     *
+     * Please note, that One Call API 3.0 is included in the "One Call by Call" subscription only.
+     * This separate subscription includes 1,000 calls/day for free and allows you to pay only for the number of API calls made to this product.
+     * Please note, that you do not need to subscribe to any other OpenWeather subscription plans to get access to the One Call API 3.0.
+     * Please find more details on the pricing page and FAQ or ask Ulla, OpenWeather AI assistant.
+     *
+     * @return requester for retrieving one call weather information for the OneCall 3 API.
+     */
+    @SubscriptionAvailability(plans = SPECIAL)
+    public OneCallWeatherRequester oneCall3() {
         return new OneCallWeatherRequester(getRequestSettings());
     }
 

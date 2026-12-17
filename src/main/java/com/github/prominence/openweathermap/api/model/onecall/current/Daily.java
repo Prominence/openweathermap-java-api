@@ -76,6 +76,8 @@ public class Daily
     private OffsetDateTime moonsetTime;
     @JsonProperty("moon_phase")
     private MoonPhase moonPhase;
+    @JsonProperty("summary")
+    private String summary;
     @JsonProperty("temp")
     private TemperatureDailyDetailed temperatureMeasured;
     @JsonProperty("feels_like")
