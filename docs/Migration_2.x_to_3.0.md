@@ -43,18 +43,19 @@ Per-request timeouts: `.withTimeoutSettings(new TimeoutSettings(...))` on a requ
 `Coordinate.of(lat, lon)` → `new Coordinates(lat, lon)`  
 (`com.github.prominence.openweathermap.api.model.generic.location.Coordinates`)
 
-## Current weather
+## Current weather and 5 day / 3-hour forecast
 
 | 2.x | 3.0 |
 |---|---|
-| `.currentWeather().single().byCityName(...)` | use `geocoding()` → then `.currentWeather().byCoordinates(...)` |
+| `.currentWeather().single().byCityName(...)` | `geocoding()` → `.currentWeather().byCoordinates(...)` |
 | `.currentWeather().single().byCoordinate(...)` | `.currentWeather().byCoordinates(...)` |
-| `.currentWeather().single().byZipCode(...)` / `byCityId(...)` | same: geocode first, then coordinates |
+| `.currentWeather().single().byZipCode(...)` / `byCityId(...)` | geocode first, then coordinates |
 | `.currentWeather().multiple()...` | removed (geocoding + single requests) |
+| `.forecast5Day3HourStep().byCityName(...)` / zip / id | `geocoding()` → `.byCoordinates(...)` |
 
-Return type is now `CurrentWeather` (interface), not the old `Weather` class.
+Return type for current weather is now `CurrentWeather` (interface), not the old `Weather` class.
 
-This matches OpenWeatherMap guidance: Current Weather is called with `lat`/`lon`; built-in city/zip/id geocoding is deprecated.
+This matches OpenWeatherMap guidance: weather/forecast calls use `lat`/`lon`; built-in city/zip/id geocoding is deprecated. Use `client.geocoding()` for name/zip resolution.
 
 ## One Call
 

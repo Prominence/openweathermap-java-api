@@ -28,10 +28,10 @@ import com.github.prominence.openweathermap.api.request.generic.GenericRequester
 
 import static com.github.prominence.openweathermap.api.request.RequestSettings.LATITUDE_PARAM;
 import static com.github.prominence.openweathermap.api.request.RequestSettings.LONGITUDE_PARAM;
-import static com.github.prominence.openweathermap.api.request.RequestSettings.QUERY_VALUE_PARAM;
 
 /**
  * The forecast requester.
+ * Location must be specified by coordinates; convert city names / zip codes via {@code geocoding()}.
  */
 public class FiveDayThreeHourStepForecastRequester extends GenericRequester<FiveDayThreeHourStepForecastRequester> {
 
@@ -43,11 +43,6 @@ public class FiveDayThreeHourStepForecastRequester extends GenericRequester<Five
     public FiveDayThreeHourStepForecastRequester(RequestSettings requestSettings) {
         super(requestSettings);
         this.requestSettings.appendToURL("data/2.5/forecast");
-    }
-
-    public FiveDayThreeHourStepForecastRequestCustomizer byCityName(String cityName) {
-        requestSettings.putRequestParameter(QUERY_VALUE_PARAM, cityName);
-        return new FiveDayThreeHourStepForecastRequestCustomizer(requestSettings);
     }
 
     public FiveDayThreeHourStepForecastRequestCustomizer byCoordinates(Coordinates coordinates) {

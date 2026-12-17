@@ -24,6 +24,7 @@ Paid:
 
 Other:
 * Configurable timeouts / HTTP client via `ApiConfiguration`
+* China regional endpoints (`cn-api` / `cn-pro`) via `.chinaEndpoints()`
 
 ### Quick start
 
@@ -38,7 +39,8 @@ CurrentWeather weather = client
         .asJava(UnitSystem.METRIC);
 ```
 
-City names and zip codes: resolve via `geocoding()`, then pass coordinates (OWM deprecated built-in city/zip lookup).
+City names and zip codes: resolve via `geocoding()`, then pass coordinates.
+OWM deprecated built-in city/zip/id lookup for Current Weather and 5 day / 3-hour forecast.
 
 ### Maven coordinates
 

@@ -72,6 +72,22 @@ ApiConfiguration configuration = ApiConfiguration.builder()
 OpenWeatherMapClient client = new OpenWeatherMapClient(configuration);
 ```
 
+#### Regional endpoints (China)
+
+Same API key, paths and responses; only hostnames change
+([OWM China endpoints](https://openweathermap.org/api/china-endpoints)):
+
+```java
+OpenWeatherMapClient client = new OpenWeatherMapClient(
+        ApiConfiguration.builder()
+                .apiKey(API_TOKEN)
+                .chinaEndpoints() // cn-api / cn-pro
+                .build()
+);
+```
+
+Or explicitly: `.endpointSet(ApiEndpointSet.CHINA)` / `.endpointSet(ApiEndpointSet.GLOBAL)`.
+
 Available entry points:
 * `currentWeather()`
 * `forecast5Day3HourStep()`
@@ -112,10 +128,12 @@ CurrentWeather weather = client
 
 #### 5 day / 3-hour forecast
 
+Same as current weather: only coordinates (built-in city/zip/id lookup is deprecated upstream).
+
 ```java
-FiveDayThreeHourStepForecast forecast = client
+FiveDaysThreeHoursForecast forecast = client
         .forecast5Day3HourStep()
-        .byCityName("Minsk")
+        .byCoordinates(new Coordinates(53.9, 27.57))
         .language(Language.ENGLISH)
         .retrieve()
         .asJava(UnitSystem.METRIC);
@@ -162,7 +180,7 @@ Also: `.forecast()`, `.historical().byCoordinateAndPeriod(...)`.
 ```java
 client.geocoding()
         .direct()
-        .byLocationName("Minsk", null, "BY")
+        .byLocationName("Minsk", "BY")
         .retrieve()
         .asJava();
 ```

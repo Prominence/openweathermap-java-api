@@ -25,6 +25,7 @@ package com.github.prominence.openweathermap.api.context;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.prominence.openweathermap.api.conf.TimeoutSettings;
 import com.github.prominence.openweathermap.api.core.net.HttpURLConnectionBasedHttpClient;
+import com.github.prominence.openweathermap.api.enums.ApiEndpointSet;
 import com.github.prominence.openweathermap.api.enums.ApiVariant;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -105,6 +106,41 @@ class ApiConfigurationTest {
                 () -> builder.baseUrls(Collections.singletonMap(ApiVariant.BASE, ApiVariant.BASE.getBaseUrl())));
 
         //then + exception
+    }
+
+    @Test
+    void testBuilder_ShouldUseChinaHosts_WhenChinaEndpointsSelected() {
+        final ApiConfiguration actual = ApiConfiguration.builder()
+                .apiKey("apiKey")
+                .chinaEndpoints()
+                .build();
+
+        Assertions.assertEquals(
+                "https://cn-api.openweathermap.org/",
+                actual.getBaseUrls().get(ApiVariant.BASE)
+        );
+        Assertions.assertEquals(
+                "https://cn-pro.openweathermap.org/",
+                actual.getBaseUrls().get(ApiVariant.PRO)
+        );
+    }
+
+    @Test
+    void testBuilder_ShouldUseGlobalHosts_WhenEndpointSetIsGlobal() {
+        final ApiConfiguration actual = ApiConfiguration.builder()
+                .apiKey("apiKey")
+                .endpointSet(ApiEndpointSet.GLOBAL)
+                .build();
+
+        Assertions.assertEquals(ApiVariant.BASE.getBaseUrl(), actual.getBaseUrls().get(ApiVariant.BASE));
+        Assertions.assertEquals(ApiVariant.PRO.getBaseUrl(), actual.getBaseUrls().get(ApiVariant.PRO));
+    }
+
+    @SuppressWarnings("ConstantConditions")
+    @Test
+    void testBuilder_ShouldThrowException_WhenNullEndpointSet() {
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> ApiConfiguration.builder().endpointSet(null));
     }
 
     @Test

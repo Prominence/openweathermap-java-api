@@ -50,13 +50,11 @@ public class FiveDayThreeHourStepForecastIntegrationTest extends ApiTest {
 
     @Test
     public void testBuilder_ShouldGenerateExpectedUrl_whenCalledWithValidData() {
-        //given
         final HttpClient httpClient = mock(HttpClient.class);
         final ArgumentCaptor<String> urlCaptor = ArgumentCaptor.forClass(String.class);
         final ApiConfiguration configuration = ApiConfiguration.builder().apiKey("apiKeyValue").httpClient(httpClient).build();
         when(httpClient.executeGetRequest(urlCaptor.capture())).thenReturn("{}");
 
-        //when
         final FiveDaysThreeHoursForecast actual = new OpenWeatherMapClient(configuration)
                 .forecast5Day3HourStep()
                 .byCoordinates(new Coordinates(53.54, 27.34))
@@ -64,163 +62,11 @@ public class FiveDayThreeHourStepForecastIntegrationTest extends ApiTest {
                 .retrieve()
                 .asJava();
 
-        //then
-        assertEquals("https://api.openweathermap.org/data/2.5/forecast?mode=json&lon=27.34&units=standard&lang=en&lat=53.54&appid=apiKeyValue", urlCaptor.getValue());
-    }
-
-    @Test
-    public void whenGetForecastByCityNameRequestAsJava_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        final FiveDaysThreeHoursForecast forecast = getClient()
-                .forecast5Day3HourStep()
-                .byCityName("Minsk")
-                .language(Language.ENGLISH)
-                .count(15)
-                .retrieve()
-                .asJava();
-
-        assertNotNull(forecast);
-        assertNotNull(forecast.getLocation());
-        assertNotNull(forecast.getWeatherForecasts());
-        for (ThreeHourWeather weatherForecast : forecast.getWeatherForecasts()) {
-            assertNotNull(weatherForecast.getWeatherStates());
-            assertNotNull(weatherForecast.getForecastTime());
-            assertNotNull(weatherForecast.getTemperature());
-            assertNotNull(weatherForecast.getAtmosphericPressure());
-            assertNotNull(weatherForecast.getHumidity());
-            assertNotNull(weatherForecast.getWind());
-        }
-    }
-
-    @Test
-    public void whenGetForecastByCityNameRequestAsJSON_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        final String forecastJson = getClient()
-                .forecast5Day3HourStep()
-                .byCityName("Minsk")
-                .language(Language.ENGLISH)
-                .count(15)
-                .retrieve()
-                .asJSON(UnitSystem.METRIC);
-
-        assertTrue(forecastJson.startsWith("{"));
-    }
-
-    @Test
-    public void whenGetForecastByCityNameRequestAsXML_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        final String forecastXml = getClient()
-                .forecast5Day3HourStep()
-                .byCityName("Minsk")
-                .language(Language.ENGLISH)
-                .count(15)
-                .retrieve()
-                .asXML(UnitSystem.METRIC);
-
-        assertTrue(forecastXml.startsWith("<"));
-    }
-
-    @Test
-    public void whenGetForecastByCityNameAndCountryCodeRequestAsJava_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        final FiveDaysThreeHoursForecast forecast = getClient()
-                .forecast5Day3HourStep()
-                .byCityName("Minsk")
-                .language(Language.ENGLISH)
-                .count(15)
-                .retrieve()
-                .asJava();
-
-        assertNotNull(forecast);
-        assertNotNull(forecast.getLocation());
-        assertNotNull(forecast.getWeatherForecasts());
-        for (ThreeHourWeather weatherForecast : forecast.getWeatherForecasts()) {
-            assertNotNull(weatherForecast.getWeatherStates());
-            assertNotNull(weatherForecast.getForecastTime());
-            assertNotNull(weatherForecast.getTemperature());
-            assertNotNull(weatherForecast.getAtmosphericPressure());
-            assertNotNull(weatherForecast.getHumidity());
-            assertNotNull(weatherForecast.getWind());
-        }
-    }
-
-    @Test
-    public void whenGetForecastByCityNameAndCountryCodeRequestAsJSON_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        final String forecastJson = getClient()
-                .forecast5Day3HourStep()
-                .byCityName("Minsk")
-                .language(Language.ENGLISH)
-                .count(15)
-                .retrieve()
-                .asJSON(UnitSystem.METRIC);
-
-        assertTrue(forecastJson.startsWith("{"));
-    }
-
-    @Test
-    public void whenGetForecastByCityNameAndCountryCodeRequestAsXML_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        final String forecastXml = getClient()
-                .forecast5Day3HourStep()
-                .byCityName("Minsk")
-                .language(Language.ENGLISH)
-                .count(15)
-                .retrieve()
-                .asXML(UnitSystem.METRIC);
-
-        assertTrue(forecastXml.startsWith("<"));
-    }
-
-    @Test
-    public void whenGetForecastByCityNameAndStateCodeAndCountryCodeRequestAsJava_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        final FiveDaysThreeHoursForecast forecast = getClient()
-                .forecast5Day3HourStep()
-                .byCityName("New York")
-                .language(Language.CHINESE_TRADITIONAL)
-                .count(15)
-                .retrieve()
-                .asJava();
-
-        assertNotNull(forecast);
-        assertNotNull(forecast.getLocation());
-        assertNotNull(forecast.getWeatherForecasts());
-        for (ThreeHourWeather weatherForecast : forecast.getWeatherForecasts()) {
-            assertNotNull(weatherForecast.getWeatherStates());
-            assertNotNull(weatherForecast.getForecastTime());
-            assertNotNull(weatherForecast.getTemperature());
-            assertNotNull(weatherForecast.getAtmosphericPressure());
-            assertNotNull(weatherForecast.getHumidity());
-            assertNotNull(weatherForecast.getWind());
-        }
-    }
-
-    @Test
-    public void whenGetForecastByCityNameAndStateCodeAndCountryCodeRequestAsJSON_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        final String forecastJson = getClient()
-                .forecast5Day3HourStep()
-                .byCityName("New York")
-                .language(Language.SPANISH)
-                .count(15)
-                .retrieve()
-                .asJSON(UnitSystem.IMPERIAL);
-
-        assertTrue(forecastJson.startsWith("{"));
-    }
-
-    @Test
-    public void whenGetForecastByCityNameAndStateCodeAndCountryCodeRequestAsXML_thenReturnNotNull() {
-        Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
-        final String forecastXml = getClient()
-                .forecast5Day3HourStep()
-                .byCityName("New York")
-                .language(Language.ENGLISH)
-                .retrieve()
-                .asXML(UnitSystem.METRIC);
-
-        assertTrue(forecastXml.startsWith("<"));
+        assertNotNull(actual);
+        assertEquals(
+                "https://api.openweathermap.org/data/2.5/forecast?mode=json&lon=27.34&units=standard&lang=en&lat=53.54&appid=apiKeyValue",
+                urlCaptor.getValue()
+        );
     }
 
     @Test
@@ -228,7 +74,7 @@ public class FiveDayThreeHourStepForecastIntegrationTest extends ApiTest {
         Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
         final FiveDaysThreeHoursForecast forecast = getClient()
                 .forecast5Day3HourStep()
-                .byCoordinates(new Coordinates(5, 5))
+                .byCoordinates(new Coordinates(53.9, 27.57))
                 .language(Language.ENGLISH)
                 .count(15)
                 .retrieve()
@@ -252,7 +98,7 @@ public class FiveDayThreeHourStepForecastIntegrationTest extends ApiTest {
         Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
         final String forecastJson = getClient()
                 .forecast5Day3HourStep()
-                .byCoordinates(new Coordinates(5, 5))
+                .byCoordinates(new Coordinates(53.9, 27.57))
                 .language(Language.SPANISH)
                 .count(15)
                 .retrieve()
@@ -266,7 +112,7 @@ public class FiveDayThreeHourStepForecastIntegrationTest extends ApiTest {
         Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
         final String forecastXml = getClient()
                 .forecast5Day3HourStep()
-                .byCoordinates(new Coordinates(5, 5))
+                .byCoordinates(new Coordinates(53.9, 27.57))
                 .language(Language.ENGLISH)
                 .retrieve()
                 .asXML(UnitSystem.METRIC);
@@ -275,27 +121,27 @@ public class FiveDayThreeHourStepForecastIntegrationTest extends ApiTest {
     }
 
     @Test
-    public void whenGetForecastByCityNameAsyncRequestAsJava_thenReturnNotNull() throws ExecutionException, InterruptedException {
+    public void whenGetForecastByCoordinatesAsyncRequestAsJava_thenReturnNotNull() throws ExecutionException, InterruptedException {
         Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
         final CompletableFuture<FiveDaysThreeHoursForecast> forecastFuture = getClient()
                 .forecast5Day3HourStep()
-                .byCityName("Minsk")
+                .byCoordinates(new Coordinates(53.9, 27.57))
                 .language(Language.ENGLISH)
                 .count(15)
                 .retrieveAsync()
                 .asJava();
 
         assertNotNull(forecastFuture);
-        System.out.println(forecastFuture.get());
+        assertNotNull(forecastFuture.get());
     }
 
     @Test
-    public void whenRequestCurrentWeatherForInvalidLocation_thenThrowAnException() {
+    public void whenRequestForecastForInvalidLocation_thenThrowAnException() {
         Assumptions.assumeTrue(System.getenv(OPENWEATHER_API_KEY) != null, "Api key is not set, skip.");
         assertThrows(NoDataFoundException.class, () ->
                 getClient()
                         .forecast5Day3HourStep()
-                        .byCityName("invalidCity")
+                        .byCoordinates(new Coordinates(999, 999))
                         .retrieve()
                         .asJava()
         );

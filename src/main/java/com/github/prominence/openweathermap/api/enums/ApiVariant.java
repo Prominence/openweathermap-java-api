@@ -22,18 +22,26 @@
 
 package com.github.prominence.openweathermap.api.enums;
 
+/**
+ * Kind of OpenWeatherMap host: free/startup APIs vs professional (pro) APIs.
+ * Concrete hostnames come from {@link ApiEndpointSet} (global or China).
+ */
 public enum ApiVariant {
 
-    BASE("https://api.openweathermap.org/"),
-    PRO("https://pro.openweathermap.org/");
+    /**
+     * Standard host ({@code api.*} / {@code cn-api.*}).
+     */
+    BASE,
 
-    private final String baseUrl;
+    /**
+     * Professional host ({@code pro.*} / {@code cn-pro.*}).
+     */
+    PRO;
 
-    ApiVariant(String baseUrl) {
-        this.baseUrl = baseUrl;
-    }
-
+    /**
+     * Default global base URL for this variant (same as {@link ApiEndpointSet#GLOBAL}).
+     */
     public String getBaseUrl() {
-        return baseUrl;
+        return ApiEndpointSet.GLOBAL.getBaseUrl(this);
     }
 }

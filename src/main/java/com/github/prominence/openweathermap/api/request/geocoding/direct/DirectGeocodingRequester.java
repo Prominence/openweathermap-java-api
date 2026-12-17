@@ -24,6 +24,10 @@ package com.github.prominence.openweathermap.api.request.geocoding.direct;
 
 import com.github.prominence.openweathermap.api.request.RequestSettings;
 
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
 import static com.github.prominence.openweathermap.api.request.RequestSettings.QUERY_VALUE_PARAM;
 import static com.github.prominence.openweathermap.api.request.RequestSettings.ZIP_PARAM;
 
@@ -34,15 +38,54 @@ public class DirectGeocodingRequester {
         this.requestSettings = requestSettings;
     }
 
+    /**
+     * Direct geocoding by city name.
+     *
+     * @param cityName city name
+     */
+    public DirectGeocodingRequestCustomizer byLocationName(String cityName) {
+        return byLocationName(cityName, null, null);
+    }
+
+    /**
+     * Direct geocoding by city name and country code.
+     *
+     * @param cityName    city name
+     * @param countryCode ISO 3166 country code
+     */
+    public DirectGeocodingRequestCustomizer byLocationName(String cityName, String countryCode) {
+        return byLocationName(cityName, null, countryCode);
+    }
+
+    /**
+     * Direct geocoding by city name, optional state code (USA), and country code.
+     * Blank parts are omitted from the {@code q} parameter as per
+     * <a href="https://openweathermap.org/api/geocoding-api">Geocoding API</a>.
+     *
+     * @param cityName    city name
+     * @param stateCode   state code (USA only), may be {@code null}
+     * @param countryCode ISO 3166 country code, may be {@code null}
+     */
     public DirectGeocodingRequestCustomizer byLocationName(String cityName, String stateCode, String countryCode) {
+        Objects.requireNonNull(cityName, "cityName");
         requestSettings.appendToURL("direct");
-        requestSettings.putRequestParameter(QUERY_VALUE_PARAM, cityName + "," + stateCode + "," + countryCode);
+        requestSettings.putRequestParameter(QUERY_VALUE_PARAM, joinQueryParts(cityName, stateCode, countryCode));
         return new DirectGeocodingRequestCustomizer(requestSettings);
     }
 
     public ZipCodeGeocodingRequestCustomizer byZipCode(String zipCode, String countryCode) {
+        Objects.requireNonNull(zipCode, "zipCode");
+        Objects.requireNonNull(countryCode, "countryCode");
         requestSettings.appendToURL("zip");
         requestSettings.putRequestParameter(ZIP_PARAM, zipCode + "," + countryCode);
         return new ZipCodeGeocodingRequestCustomizer(requestSettings);
+    }
+
+    private static String joinQueryParts(String... parts) {
+        return Arrays.stream(parts)
+                .filter(Objects::nonNull)
+                .map(String::trim)
+                .filter(part -> !part.isEmpty())
+                .collect(Collectors.joining(","));
     }
 }

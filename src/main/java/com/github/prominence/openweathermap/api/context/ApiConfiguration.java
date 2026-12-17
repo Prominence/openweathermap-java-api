@@ -28,16 +28,17 @@ import com.fasterxml.jackson.databind.ObjectWriter;
 import com.github.prominence.openweathermap.api.conf.TimeoutSettings;
 import com.github.prominence.openweathermap.api.core.net.HttpClient;
 import com.github.prominence.openweathermap.api.core.net.HttpURLConnectionBasedHttpClient;
+import com.github.prominence.openweathermap.api.enums.ApiEndpointSet;
 import com.github.prominence.openweathermap.api.enums.ApiVariant;
 import lombok.Getter;
 import lombok.NonNull;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Getter
@@ -76,8 +77,7 @@ public class ApiConfiguration {
         private ObjectMapper objectMapper = new ObjectMapper();
 
         public ApiConfigurationBuilder() {
-            baseUrls = Arrays.stream(ApiVariant.values())
-                    .collect(Collectors.toMap(Function.identity(), ApiVariant::getBaseUrl));
+            endpointSet(ApiEndpointSet.GLOBAL);
         }
 
         public ApiConfigurationBuilder apiKey(@NonNull String apiKey) {
@@ -85,6 +85,28 @@ public class ApiConfiguration {
             return this;
         }
 
+        /**
+         * Selects a preset hostname set (global or China regional endpoints).
+         *
+         * @param endpointSet preset hosts
+         * @return this builder
+         */
+        public ApiConfigurationBuilder endpointSet(@NonNull ApiEndpointSet endpointSet) {
+            this.baseUrls = new EnumMap<>(endpointSet.getBaseUrls());
+            return this;
+        }
+
+        /**
+         * Convenience for {@link #endpointSet(ApiEndpointSet)} with {@link ApiEndpointSet#CHINA}.
+         */
+        public ApiConfigurationBuilder chinaEndpoints() {
+            return endpointSet(ApiEndpointSet.CHINA);
+        }
+
+        /**
+         * Overrides hosts manually. Must contain every {@link ApiVariant}.
+         * Prefer {@link #endpointSet(ApiEndpointSet)} when using official presets.
+         */
         public ApiConfigurationBuilder baseUrls(@NonNull Map<ApiVariant, String> baseUrls) {
             final List<ApiVariant> variants = Arrays.stream(ApiVariant.values()).collect(Collectors.toList());
             if (!baseUrls.keySet().containsAll(variants)) {
