@@ -36,7 +36,22 @@ public enum ApiVariant {
     /**
      * Professional host ({@code pro.*} / {@code cn-pro.*}).
      */
-    PRO;
+    PRO,
+
+    /**
+     * Historical / statistical host ({@code history.openweathermap.org}).
+     */
+    HISTORY,
+
+    /**
+     * Weather Maps 2.0 / radar host ({@code maps.openweathermap.org}).
+     */
+    MAPS,
+
+    /**
+     * Weather Maps 1.0 tile host ({@code tile.openweathermap.org}).
+     */
+    TILE;
 
     /**
      * Default global base URL for this variant (same as {@link ApiEndpointSet#GLOBAL}).

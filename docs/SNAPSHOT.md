@@ -14,7 +14,20 @@
 * Climatic Forecast 30 days
 * Solar Radiation API
 * Road Risk API
+* Weather History API (`weatherHistory()`, hourly, Professional+)
+* Accumulated Parameters API (`accumulatedParameters().temperature()` / `.precipitation()`, Professional+)
+* Statistical Weather Data API (`statisticalWeather().yearly()` / `.monthly()` / `.daily()`, Enterprise)
+* Weather Maps 1.0 (all plans), Weather Maps 2.0 and radar (paid plans) as PNG tiles via `weatherMaps()`
+  (`asURL()` / `asBytes()`)
 * Request timeout settings via `ApiConfiguration`
+
+### Not supported
+* Weather Maps 3.0 - available only through the OpenWeather JavaScript SDK (no REST API).
+* Climate Indices - Enterprise-only, no public REST API.
+
+History, accumulated, statistical and maps requests use dedicated hosts
+(`history.`, `maps.` and `tile.openweathermap.org`; see `ApiVariant.HISTORY` / `MAPS` / `TILE`).
+Custom `ApiConfiguration.baseUrls(...)` maps must now contain these variants as well.
 
 ### Requirements
 * Java 17+

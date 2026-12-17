@@ -151,6 +151,9 @@ class ApiConfigurationTest {
         final Map<ApiVariant, String> baseUrls = new TreeMap<>();
         baseUrls.put(ApiVariant.BASE, "https://base.openweathermap.org/");
         baseUrls.put(ApiVariant.PRO, "https://premium.openweathermap.org/");
+        baseUrls.put(ApiVariant.HISTORY, "https://history.example.org/");
+        baseUrls.put(ApiVariant.MAPS, "https://maps.example.org/");
+        baseUrls.put(ApiVariant.TILE, "https://tile.example.org/");
         final HttpURLConnectionBasedHttpClient httpClient = new HttpURLConnectionBasedHttpClient();
         final ObjectMapper objectMapper = new ObjectMapper();
 

@@ -53,6 +53,24 @@ public final class RequestExecutor {
     }
 
     /**
+     * Builds the request URL for the given variant (or absolute URL when set).
+     */
+    public String buildRequestUrl(ApiVariant variant) {
+        final String absoluteUrl = requestSettings.getAbsoluteRequestUrl();
+        if (absoluteUrl != null && !absoluteUrl.isBlank()) {
+            return absoluteUrl;
+        }
+        return selectRequestUrl(variant);
+    }
+
+    public byte[] getResponseBytes(ApiVariant variant) {
+        final HttpClient httpClient = requestSettings.getApiConfiguration().getHttpClient();
+        httpClient.setTimeoutSettings(requestSettings.getTimeoutSettings());
+        httpClient.setRequestHeaders(requestSettings.getRequestHeaders());
+        return httpClient.executeGetRequestForBytes(buildRequestUrl(variant));
+    }
+
+    /**
      * Executes call to provided API url and retrieves response in <code>String</code> representation.
      *
      * @param url             the url to make API request.

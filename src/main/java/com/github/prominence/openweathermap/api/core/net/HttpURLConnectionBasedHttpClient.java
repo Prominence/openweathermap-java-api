@@ -68,6 +68,24 @@ public class HttpURLConnectionBasedHttpClient implements HttpClient {
         return doExecute(url, RequestExecutor.Method.GET, null);
     }
 
+    @Override
+    public byte[] executeGetRequestForBytes(String url) {
+        InputStream resultStream = null;
+        try {
+            HttpURLConnection connection = getConnection(url);
+            configureTimeouts(connection);
+            configureConnection(connection, RequestExecutor.Method.GET, null);
+            resultStream = evaluateResponse(connection);
+            logger.debug("Executing OpenWeatherMap API binary request: " + url);
+            return resultStream.readAllBytes();
+        } catch (IllegalStateException | IOException ex) {
+            logger.error("An error occurred during OpenWeatherMap API binary response reading: ", ex);
+            throw new NoDataFoundException(ex);
+        } finally {
+            closeQuietly(resultStream);
+        }
+    }
+
     private String doExecute(String url, RequestExecutor.Method method, String body) {
         InputStream resultStream = null;
         try {

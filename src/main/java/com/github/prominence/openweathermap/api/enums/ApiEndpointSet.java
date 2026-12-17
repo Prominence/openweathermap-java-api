@@ -35,6 +35,7 @@ public enum ApiEndpointSet {
 
     /**
      * Default global hosts: {@code api.openweathermap.org} / {@code pro.openweathermap.org}.
+     * History / maps / tiles use dedicated global hosts (OWM does not publish China mirrors for them).
      */
     GLOBAL(
             "https://api.openweathermap.org/",
@@ -50,12 +51,19 @@ public enum ApiEndpointSet {
             "https://cn-pro.openweathermap.org/"
     );
 
+    private static final String HISTORY_URL = "https://history.openweathermap.org/";
+    private static final String MAPS_URL = "https://maps.openweathermap.org/";
+    private static final String TILE_URL = "https://tile.openweathermap.org/";
+
     private final Map<ApiVariant, String> baseUrls;
 
     ApiEndpointSet(String baseUrl, String proUrl) {
         final Map<ApiVariant, String> urls = new EnumMap<>(ApiVariant.class);
         urls.put(ApiVariant.BASE, baseUrl);
         urls.put(ApiVariant.PRO, proUrl);
+        urls.put(ApiVariant.HISTORY, HISTORY_URL);
+        urls.put(ApiVariant.MAPS, MAPS_URL);
+        urls.put(ApiVariant.TILE, TILE_URL);
         this.baseUrls = Collections.unmodifiableMap(urls);
     }
 

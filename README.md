@@ -21,8 +21,13 @@ Paid:
 * Climatic Forecast 30 days
 * Solar Radiation API
 * Road Risk API
+* Weather History API (hourly, `weatherHistory()`) - Professional+
+* Accumulated Parameters API (temperature / precipitation, `accumulatedParameters()`) - Professional+
+* Statistical Weather Data API (yearly / monthly / daily, `statisticalWeather()`) - Enterprise
+* Weather Maps 2.0 and radar (PNG tiles, `weatherMaps()`) - paid plans
 
 Other:
+* Weather Maps 1.0 (PNG tiles, `weatherMaps().classic(...)`) is available for all plans
 * Configurable timeouts / HTTP client via `ApiConfiguration`
 * China regional endpoints (`cn-api` / `cn-pro`) via `.chinaEndpoints()`
 
@@ -38,6 +43,26 @@ CurrentWeather weather = client
         .retrieve()
         .asJava(UnitSystem.METRIC);
 ```
+
+History, statistics and maps:
+
+```java
+WeatherHistoryResponse history = client.weatherHistory()
+        .byCoordinates(new Coordinates(53.9, 27.57))
+        .start(1578384000L).end(1578470400L)   // or .start(...).count(24)
+        .retrieve().asJava(UnitSystem.METRIC);
+
+List<AccumulatedTemperature> temp = client.accumulatedParameters().temperature()
+        .byCoordinates(coordinates).start(1578384000L).end(1578470400L).threshold(10).retrieve().asJava();
+
+StatisticalWeatherPeriodResponse day = client.statisticalWeather().daily()
+        .byCoordinates(coordinates).month(2).day(11).retrieve().asJava();
+
+byte[] png = client.weatherMaps().classic(WeatherMapLayer.TEMPERATURE, 3, 4, 5).retrieve().asBytes();
+```
+
+Not supported: Weather Maps 3.0 (OpenWeather JavaScript SDK only, no REST API) and Climate Indices
+(Enterprise, no public REST API).
 
 City names and zip codes: resolve via `geocoding()`, then pass coordinates.
 OWM deprecated built-in city/zip/id lookup for Current Weather and 5 day / 3-hour forecast.

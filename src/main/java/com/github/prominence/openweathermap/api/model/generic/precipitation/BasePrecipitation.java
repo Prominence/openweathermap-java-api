@@ -35,4 +35,10 @@ import java.math.BigDecimal;
 public class BasePrecipitation {
     @JsonProperty("1h")
     private BigDecimal oneHourLevel;
+    @JsonProperty("3h")
+    private BigDecimal threeHourLevel;
+
+    public BasePrecipitation(BigDecimal oneHourLevel) {
+        this.oneHourLevel = oneHourLevel;
+    }
 }

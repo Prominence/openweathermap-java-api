@@ -32,6 +32,10 @@ import com.github.prominence.openweathermap.api.request.forecast.daily.DailyFore
 import com.github.prominence.openweathermap.api.request.forecast.free.FiveDayThreeHourStepForecastRequester;
 import com.github.prominence.openweathermap.api.request.forecast.hourly.FourDaysHourlyForecastRequester;
 import com.github.prominence.openweathermap.api.request.geocoding.GeocodingRequester;
+import com.github.prominence.openweathermap.api.request.history.accumulated.AccumulatedParametersRequester;
+import com.github.prominence.openweathermap.api.request.history.statistical.StatisticalWeatherRequester;
+import com.github.prominence.openweathermap.api.request.history.weather.WeatherHistoryRequester;
+import com.github.prominence.openweathermap.api.request.maps.WeatherMapsRequester;
 import com.github.prominence.openweathermap.api.request.onecall.OneCallWeatherRequester;
 import com.github.prominence.openweathermap.api.request.onecall.v4.OneCall4WeatherRequester;
 import com.github.prominence.openweathermap.api.request.radiation.SolarRadiationRequester;
@@ -202,6 +206,49 @@ public class OpenWeatherMapClient {
     @SubscriptionAvailability(plans = ALL)
     public GeocodingRequester geocoding() {
         return new GeocodingRequester(getRequestSettings());
+    }
+
+    /**
+     * Weather History <a href="https://openweathermap.org/history">API</a> (hourly data).
+     *
+     * @return requester for retrieving hourly historical weather.
+     */
+    @SubscriptionAvailability(plans = {PROFESSIONAL, ENTERPRISE})
+    public WeatherHistoryRequester weatherHistory() {
+        return new WeatherHistoryRequester(getRequestSettings());
+    }
+
+    /**
+     * Accumulated Parameters <a href="https://openweathermap.org/api/accumulated-parameters">API</a>
+     * (accumulated temperature and precipitation).
+     *
+     * @return requester for accumulated parameters.
+     */
+    @SubscriptionAvailability(plans = {PROFESSIONAL, ENTERPRISE})
+    public AccumulatedParametersRequester accumulatedParameters() {
+        return new AccumulatedParametersRequester(getRequestSettings());
+    }
+
+    /**
+     * Statistical Weather Data <a href="https://openweathermap.org/api/statistics-api">API</a>.
+     * Climate Indices are Enterprise-only without a public REST API and are not supported.
+     *
+     * @return requester for yearly / monthly / daily weather statistics.
+     */
+    @SubscriptionAvailability(plans = ENTERPRISE)
+    public StatisticalWeatherRequester statisticalWeather() {
+        return new StatisticalWeatherRequester(getRequestSettings());
+    }
+
+    /**
+     * Weather Maps (PNG tiles). Weather Maps 1.0 is available for all plans, Weather Maps 2.0 and radar
+     * for paid plans. Weather Maps 3.0 is available only via the OpenWeather JavaScript SDK (no REST API).
+     *
+     * @return requester for weather map tiles.
+     */
+    @SubscriptionAvailability(plans = ALL)
+    public WeatherMapsRequester weatherMaps() {
+        return new WeatherMapsRequester(getRequestSettings());
     }
 
     private RequestSettings getRequestSettings() {

@@ -42,5 +42,13 @@ public interface HttpClient {
     }
 
     String executeGetRequest(String url);
+
+    /**
+     * GET request returning raw bytes (e.g. map PNG tiles).
+     */
+    default byte[] executeGetRequestForBytes(String url) {
+        return executeGetRequest(url).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+    }
+
     String executePostRequest(String url, String body);
 }
