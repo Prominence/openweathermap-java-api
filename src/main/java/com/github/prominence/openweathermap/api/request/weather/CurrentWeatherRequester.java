@@ -31,6 +31,7 @@ import static com.github.prominence.openweathermap.api.request.RequestSettings.L
 
 /**
  * The type Single location current weather requester.
+ * Location must be specified by coordinates; convert city names / zip codes via {@code geocoding()}.
  */
 public class CurrentWeatherRequester extends GenericRequester<CurrentWeatherRequester> {
 

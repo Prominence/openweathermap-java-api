@@ -57,7 +57,17 @@ public class OpenWeatherMapClient {
     }
 
     /**
-     * Created OpenWeatherMap client object.
+     * Creates OpenWeatherMap client with the given API key and default settings.
+     *
+     * @param apiKey API key obtained on
+     *               <a href="https://home.openweathermap.org/api_keys">OpenWeatherMap site</a>.
+     */
+    public OpenWeatherMapClient(@NonNull String apiKey) {
+        this(ApiConfiguration.builder().apiKey(apiKey).build());
+    }
+
+    /**
+     * Creates OpenWeatherMap client object.
      *
      * @param apiConfiguration configuration options.
      */

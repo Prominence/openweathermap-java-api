@@ -35,7 +35,11 @@ public class GenericAsyncRequestTerminator<T, I extends T> {
     }
 
     public CompletableFuture<T> asJava() {
-        return CompletableFuture.supplyAsync(sync::asJava);
+        return asJava(UnitSystem.STANDARD);
+    }
+
+    public CompletableFuture<T> asJava(final UnitSystem unitSystem) {
+        return CompletableFuture.supplyAsync(() -> sync.asJava(unitSystem));
     }
 
     public CompletableFuture<String> asJSON(final UnitSystem unitSystem) {

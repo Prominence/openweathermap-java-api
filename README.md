@@ -1,11 +1,17 @@
-# OpenWeatherMap Java API [![Build Status][ci-shield]][ci-link] [![codecov][codecov-shield]][codecov-link] [![FOSSA Status][FOSSA-shield]][FOSSA-link]
+# OpenWeatherMap Java API [![CI][ci-shield]][ci-link] [![codecov][codecov-shield]][codecov-link] [![FOSSA Status][FOSSA-shield]][FOSSA-link]
 Java API for OpenWeatherMap services.
 
-### Implemented features:
-Free: 
+**Requires Java 17+.** Current development line is `3.0.0-SNAPSHOT` (`dev` branch).
+
+### Development policy
+* **2.x** (`master` / published `2.4.x`) was developed without AI assistance.
+* **3.0 and later** are developed with AI assistance.
+
+### Implemented features
+Free:
 * Current weather data
 * 5 day / 3-hour forecast
-* One Call API / One Call API 3
+* One Call API 3
 * Air pollution
 * Geocoding API
 
@@ -17,26 +23,24 @@ Paid:
 * Road Risk API
 
 Other:
-* Request timeout settings
+* Configurable timeouts / HTTP client via `ApiConfiguration`
 
-### Will be implemented later:
+### Quick start
 
-Free:
-* Weather Stations
-* Weather Triggers
-  
-Paid:
-* Bulk Downloading
-* Historical Weather API
-* Historical Weather API 40 years by timestamp
-* Historical Weather API 40 years full archive
-* History Bulk
-* History Forecast Bulk
-* Statistical Weather Data API
-* Accumulated Parameters
-* Historical Weather Data by State for all ZIP codes, USA
+```java
+OpenWeatherMapClient client = new OpenWeatherMapClient(API_TOKEN);
 
-### Maven coordinates:
+CurrentWeather weather = client
+        .currentWeather()
+        .byCoordinates(new Coordinates(53.9, 27.57))
+        .language(Language.ENGLISH)
+        .retrieve()
+        .asJava(UnitSystem.METRIC);
+```
+
+City names and zip codes: resolve via `geocoding()`, then pass coordinates (OWM deprecated built-in city/zip lookup).
+
+### Maven coordinates
 
 ```xml
 <dependency>
@@ -46,65 +50,28 @@ Paid:
 </dependency>
 ```
 
-```xml
-<repositories>
-    ...
-    <!-- Repository for snapshot versions -->
-    <repository>
-        <id>oss.sonatype.org-snapshot</id>
-        <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-        <releases>
-            <enabled>false</enabled>
-        </releases>
-        <snapshots>
-            <enabled>true</enabled>
-        </snapshots>
-    </repository>
-    ...
-</repositories>
-```
+Snapshot repository: `https://oss.sonatype.org/content/repositories/snapshots`
 
-### Gradle coordinates:
+### Gradle coordinates
 
 ```groovy
 implementation 'com.github.prominence:openweathermap-api:3.0.0-SNAPSHOT'
 ```
 
-```groovy
-repositories {
-    ...
-    // Repository for snapshot versions
-    maven {
-        url "https://oss.sonatype.org/content/repositories/snapshots"
-        mavenContent {
-            snapshotsOnly()
-        }
-    }
-    ...
-}
-```
-
 ### Documentation
-* [OpenWeatherMap Java API - 1.0](docs/Release_1.0.md)
-* [OpenWeatherMap Java API - 1.1](docs/Release_1.1.md)
-* [OpenWeatherMap Java API - 1.2](docs/Release_1.2.md)
-* [OpenWeatherMap Java API - 2.0.0](docs/Release_2.0.0.md)
-* [OpenWeatherMap Java API - 2.0.1](docs/Release_2.0.1.md)
-* [OpenWeatherMap Java API - 2.1.0](docs/Release_2.1.0.md)
-* [OpenWeatherMap Java API - 2.1.1](docs/Release_2.1.1.md)
-* [OpenWeatherMap Java API - 2.2.0](docs/Release_2.2.0.md)
-* [OpenWeatherMap Java API - 2.3.0](docs/Release_2.3.0.md)
-* [OpenWeatherMap Java API - 2.4.0](docs/Release_2.4.0.md)
-* [OpenWeatherMap Java API - 2.4.1](docs/Release_2.4.1.md)
-* [OpenWeatherMap Java API - 2.4.2](docs/Release_2.4.2.md)
-* [OpenWeatherMap Java API - SNAPSHOT](docs/SNAPSHOT.md)
+* [3.0 SNAPSHOT usage](docs/SNAPSHOT.md)
+* [Migration from 2.x to 3.0](docs/Migration_2.x_to_3.0.md)
+* [2.4.2](docs/Release_2.4.2.md) (latest 2.x line on `master`)
+* Earlier releases: [2.4.1](docs/Release_2.4.1.md), [2.4.0](docs/Release_2.4.0.md), [2.3.0](docs/Release_2.3.0.md), …
+
+### Will be implemented later
+Weather Stations, Weather Triggers, and various historical/bulk paid products.
 
 ### License
 MIT
 
-[ci-shield]: https://api.cirrus-ci.com/github/Prominence/openweathermap-java-api.svg?branch=dev
-[ci-link]: https://api.cirrus-ci.com/github/Prominence/openweathermap-java-api
-
+[ci-shield]: https://github.com/Prominence/openweathermap-java-api/actions/workflows/ci.yml/badge.svg?branch=dev
+[ci-link]: https://github.com/Prominence/openweathermap-java-api/actions/workflows/ci.yml
 
 [codecov-shield]: https://codecov.io/gh/Prominence/openweathermap-java-api/branch/dev/graph/badge.svg
 [codecov-link]: https://codecov.io/gh/Prominence/openweathermap-java-api

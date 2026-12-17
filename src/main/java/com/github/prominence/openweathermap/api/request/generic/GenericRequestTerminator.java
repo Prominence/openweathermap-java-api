@@ -47,7 +47,11 @@ public abstract class GenericRequestTerminator<T, I extends T> {
     }
 
     public T asJava() {
-        requestSettings.setUnitSystem(UnitSystem.STANDARD);
+        return asJava(UnitSystem.STANDARD);
+    }
+
+    public T asJava(final UnitSystem unitSystem) {
+        requestSettings.setUnitSystem(Optional.ofNullable(unitSystem).orElse(UnitSystem.STANDARD));
         requestSettings.setResponseType(ResponseType.JSON);
         return mapToObject(getRawResponse());
     }

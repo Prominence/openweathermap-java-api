@@ -3,7 +3,7 @@ plugins {
     id 'maven-publish'
     id 'signing'
     id 'jacoco'
-    id 'io.freefair.lombok' version '6.5.0.3'
+    id 'io.freefair.lombok' version '9.8.3'
 }
 
 repositories {
@@ -26,17 +26,16 @@ group = 'com.github.prominence'
 version = '3.0.0-SNAPSHOT'
 description = 'Java OpenWeatherMap API'
 
-configure([tasks.compileJava]) {
-    sourceCompatibility = 8
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+    withSourcesJar()
+    withJavadocJar()
 }
 
 ext {
     isReleaseVersion = !version.endsWith("SNAPSHOT")
-}
-
-java {
-    withSourcesJar()
-    withJavadocJar()
 }
 
 test {
@@ -98,16 +97,21 @@ signing {
     sign publishing.publications.mavenJava
 }
 
-tasks.withType(JavaCompile) {
+tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-tasks.withType(GenerateModuleMetadata) {
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+tasks.withType(GenerateModuleMetadata).configureEach {
     enabled = false
 }
 
 jacocoTestReport {
-    dependsOn test // tests are required to run before generating the report
+    dependsOn test
     reports {
         csv.required = false
         xml.required = true
@@ -115,4 +119,3 @@ jacocoTestReport {
         html.outputLocation = layout.buildDirectory.dir('jacocoHtml')
     }
 }
-

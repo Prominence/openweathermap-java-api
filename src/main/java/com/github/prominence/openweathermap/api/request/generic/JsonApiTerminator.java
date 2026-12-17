@@ -29,9 +29,19 @@ public interface JsonApiTerminator<T> {
     /**
      * Terminates the chain of request configuration calls and fetches the response as JSON, then maps it to Java Objects.
      *
-     * @return deserialized the forecast data
+     * @param unitSystem measurement units; {@link UnitSystem#STANDARD} when null
+     * @return deserialized response
      */
-    T asJava();
+    T asJava(UnitSystem unitSystem);
+
+    /**
+     * Shorthand for {@link #asJava(UnitSystem)} with {@link UnitSystem#STANDARD}.
+     *
+     * @return deserialized response
+     */
+    default T asJava() {
+        return asJava(UnitSystem.STANDARD);
+    }
 
     /**
      * Terminates the chain of request configuration calls by setting the final parameter and fetches the response as JSON text.

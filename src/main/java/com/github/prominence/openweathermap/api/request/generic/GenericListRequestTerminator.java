@@ -49,7 +49,11 @@ public abstract class GenericListRequestTerminator<T, I extends T> {
     }
 
     public List<T> asJava() {
-        requestSettings.setUnitSystem(UnitSystem.STANDARD);
+        return asJava(UnitSystem.STANDARD);
+    }
+
+    public List<T> asJava(final UnitSystem unitSystem) {
+        requestSettings.setUnitSystem(Optional.ofNullable(unitSystem).orElse(UnitSystem.STANDARD));
         requestSettings.setResponseType(ResponseType.JSON);
         return castInternalToModel(mapToObject(getRawResponse()));
     }
