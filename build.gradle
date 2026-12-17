@@ -11,15 +11,15 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.4.2'
-    implementation 'org.slf4j:slf4j-api:1.7.36'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
+    implementation 'org.slf4j:slf4j-api:2.0.17'
 
-    testImplementation 'org.junit.platform:junit-platform-runner:1.9.0'
-    testImplementation 'org.junit.jupiter:junit-jupiter-engine:5.9.0'
-    testImplementation 'org.junit.jupiter:junit-jupiter-params:5.9.0'
-    testImplementation 'ch.qos.logback:logback-classic:1.2.11'
-    testImplementation 'commons-io:commons-io:2.11.0'
-    testImplementation 'org.mockito:mockito-core:4.8.0'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'ch.qos.logback:logback-classic:1.5.38'
+    testImplementation 'commons-io:commons-io:2.18.0'
+    testImplementation 'org.mockito:mockito-core:5.14.2'
 }
 
 group = 'com.github.prominence'
