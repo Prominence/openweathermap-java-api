@@ -153,12 +153,6 @@ class HistoryApisIntegrationTest {
     }
 
     @Test
-    void accumulated_ShouldRequireStartAndEnd() {
-        assertThrows(IllegalStateException.class,
-                () -> client.accumulatedParameters().precipitation().byCoordinates(COORDINATES).start(1L).retrieve());
-    }
-
-    @Test
     void statisticalYearly_ShouldMapResultArray() throws IOException {
         respondWith("statistical-year.json");
 
@@ -196,12 +190,12 @@ class HistoryApisIntegrationTest {
     }
 
     @Test
-    void statistical_ShouldValidateArguments() {
+    void statistical_ShouldValidateMonthAndDayRanges() {
         assertThrows(IllegalArgumentException.class,
                 () -> client.statisticalWeather().monthly().byCoordinates(COORDINATES).month(13));
-        assertThrows(IllegalStateException.class,
-                () -> client.statisticalWeather().monthly().byCoordinates(COORDINATES).retrieve());
-        assertThrows(IllegalStateException.class,
-                () -> client.statisticalWeather().daily().byCoordinates(COORDINATES).month(2).retrieve());
+        assertThrows(IllegalArgumentException.class,
+                () -> client.statisticalWeather().daily().byCoordinates(COORDINATES).month(0));
+        assertThrows(IllegalArgumentException.class,
+                () -> client.statisticalWeather().daily().byCoordinates(COORDINATES).month(2).day(32));
     }
 }

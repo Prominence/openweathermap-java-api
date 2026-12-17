@@ -29,6 +29,10 @@ History, accumulated, statistical and maps requests use dedicated hosts
 (`history.`, `maps.` and `tile.openweathermap.org`; see `ApiVariant.HISTORY` / `MAPS` / `TILE`).
 Custom `ApiConfiguration.baseUrls(...)` maps must now contain these variants as well.
 
+Accumulated and statistical monthly/daily use staged fluent types so required
+parameters (`start`/`end`, `month`/`day`) must be set before `retrieve()` is available
+at compile time. Weather History time filters remain optional (as in OWM).
+
 ### Requirements
 * Java 17+
 * OpenWeatherMap API key

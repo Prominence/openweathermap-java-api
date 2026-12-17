@@ -22,21 +22,14 @@
 
 package com.github.prominence.openweathermap.api.request.history.accumulated;
 
-import com.github.prominence.openweathermap.api.model.accumulated.AccumulatedPrecipitation;
 import com.github.prominence.openweathermap.api.request.RequestSettings;
-import com.github.prominence.openweathermap.api.request.generic.JsonApiTerminator;
-import com.github.prominence.openweathermap.api.request.generic.JsonAsyncApiTerminator;
-import com.github.prominence.openweathermap.api.request.history.HistoryJsonListAsyncRequestTerminator;
-import com.github.prominence.openweathermap.api.request.history.HistoryJsonListRequestTerminator;
 
 import java.time.OffsetDateTime;
-import java.util.List;
 
-import static com.github.prominence.openweathermap.api.request.RequestSettings.END_PARAM;
 import static com.github.prominence.openweathermap.api.request.RequestSettings.START_PARAM;
 
 /**
- * Customizer for accumulated precipitation requests. Both {@code start} and {@code end} are required.
+ * Stage after coordinates: {@link #start} then {@link AccumulatedPrecipitationAfterStart#end} before retrieve.
  */
 public class AccumulatedPrecipitationRequestCustomizer {
 
@@ -49,41 +42,12 @@ public class AccumulatedPrecipitationRequestCustomizer {
     /**
      * @param epochSeconds start of the period, unix time (UTC)
      */
-    public AccumulatedPrecipitationRequestCustomizer start(long epochSeconds) {
+    public AccumulatedPrecipitationAfterStart start(long epochSeconds) {
         requestSettings.putRequestParameter(START_PARAM, Long.toString(epochSeconds));
-        return this;
+        return new AccumulatedPrecipitationAfterStart(requestSettings);
     }
 
-    public AccumulatedPrecipitationRequestCustomizer start(OffsetDateTime start) {
+    public AccumulatedPrecipitationAfterStart start(OffsetDateTime start) {
         return start(start.toEpochSecond());
-    }
-
-    /**
-     * @param epochSeconds end of the period, unix time (UTC)
-     */
-    public AccumulatedPrecipitationRequestCustomizer end(long epochSeconds) {
-        requestSettings.putRequestParameter(END_PARAM, Long.toString(epochSeconds));
-        return this;
-    }
-
-    public AccumulatedPrecipitationRequestCustomizer end(OffsetDateTime end) {
-        return end(end.toEpochSecond());
-    }
-
-    public JsonApiTerminator<List<AccumulatedPrecipitation>> retrieve() {
-        validate();
-        return new HistoryJsonListRequestTerminator<>(requestSettings, AccumulatedPrecipitation[].class);
-    }
-
-    public JsonAsyncApiTerminator<List<AccumulatedPrecipitation>> retrieveAsync() {
-        validate();
-        return new HistoryJsonListAsyncRequestTerminator<>(requestSettings, AccumulatedPrecipitation[].class);
-    }
-
-    private void validate() {
-        if (!requestSettings.getRequestParameters().containsKey(START_PARAM)
-                || !requestSettings.getRequestParameters().containsKey(END_PARAM)) {
-            throw new IllegalStateException("Both 'start' and 'end' must be specified.");
-        }
     }
 }

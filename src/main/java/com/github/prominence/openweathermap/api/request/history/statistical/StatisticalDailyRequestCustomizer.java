@@ -22,13 +22,11 @@
 
 package com.github.prominence.openweathermap.api.request.history.statistical;
 
-import com.github.prominence.openweathermap.api.model.statistical.StatisticalWeatherPeriodResponse;
 import com.github.prominence.openweathermap.api.request.RequestSettings;
-import com.github.prominence.openweathermap.api.request.generic.JsonApiTerminator;
-import com.github.prominence.openweathermap.api.request.generic.JsonAsyncApiTerminator;
-import com.github.prominence.openweathermap.api.request.history.HistoryJsonAsyncRequestTerminator;
-import com.github.prominence.openweathermap.api.request.history.HistoryJsonRequestTerminator;
 
+/**
+ * Stage after coordinates: {@link #month(int)} then {@link StatisticalDailyAfterMonth#day(int)} before retrieve.
+ */
 public class StatisticalDailyRequestCustomizer {
 
     private final RequestSettings requestSettings;
@@ -40,41 +38,11 @@ public class StatisticalDailyRequestCustomizer {
     /**
      * @param month month number, 1-12
      */
-    public StatisticalDailyRequestCustomizer month(int month) {
+    public StatisticalDailyAfterMonth month(int month) {
         if (month < 1 || month > 12) {
             throw new IllegalArgumentException("Month must be in range 1-12.");
         }
         requestSettings.putRequestParameter("month", Integer.toString(month));
-        return this;
-    }
-
-    /**
-     * @param day day of month, 1-31
-     */
-    public StatisticalDailyRequestCustomizer day(int day) {
-        if (day < 1 || day > 31) {
-            throw new IllegalArgumentException("Day must be in range 1-31.");
-        }
-        requestSettings.putRequestParameter("day", Integer.toString(day));
-        return this;
-    }
-
-    public JsonApiTerminator<StatisticalWeatherPeriodResponse> retrieve() {
-        validate();
-        return new HistoryJsonRequestTerminator<>(requestSettings, StatisticalWeatherPeriodResponse.class);
-    }
-
-    public JsonAsyncApiTerminator<StatisticalWeatherPeriodResponse> retrieveAsync() {
-        validate();
-        return new HistoryJsonAsyncRequestTerminator<>(requestSettings, StatisticalWeatherPeriodResponse.class);
-    }
-
-    private void validate() {
-        if (!requestSettings.getRequestParameters().containsKey("month")) {
-            throw new IllegalStateException("'month' must be specified.");
-        }
-        if (!requestSettings.getRequestParameters().containsKey("day")) {
-            throw new IllegalStateException("'day' must be specified.");
-        }
+        return new StatisticalDailyAfterMonth(requestSettings);
     }
 }
