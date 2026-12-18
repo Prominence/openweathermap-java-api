@@ -88,8 +88,8 @@ implementation 'com.github.prominence:openweathermap-api:3.0.0-SNAPSHOT'
 ### Documentation
 * [3.0 SNAPSHOT usage](docs/SNAPSHOT.md)
 * [Migration from 2.x to 3.0](docs/Migration_2.x_to_3.0.md)
-* [2.4.2](docs/Release_2.4.2.md) (latest 2.x line on `master`)
-* Earlier releases: [2.4.1](docs/Release_2.4.1.md), [2.4.0](docs/Release_2.4.0.md), [2.3.0](docs/Release_2.3.0.md), …
+* [2.4.3](docs/Release_2.4.3.md) (latest 2.x line on `master`)
+* Earlier releases: [2.4.2](docs/Release_2.4.2.md), [2.4.1](docs/Release_2.4.1.md), [2.4.0](docs/Release_2.4.0.md), …
 
 ### Will be implemented later
 Weather Stations, Weather Triggers, and various historical/bulk paid products.
