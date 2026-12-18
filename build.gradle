@@ -106,6 +106,9 @@ publishing {
 }
 
 signing {
+    // Use local gpg (same key as Maven); needs gpg-agent / pinentry for passphrase.
+    useGpgCmd()
+    required { isReleaseVersion && gradle.taskGraph.allTasks.any { it.name.startsWith('publish') } }
     sign publishing.publications.mavenJava
 }
 

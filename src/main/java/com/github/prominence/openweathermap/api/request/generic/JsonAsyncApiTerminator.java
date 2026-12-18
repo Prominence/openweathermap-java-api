@@ -55,7 +55,7 @@ public interface JsonAsyncApiTerminator<T> {
     CompletableFuture<String> asJSON(UnitSystem unitSystem);
 
     /**
-     * Shorthand to {@link #asJSON(UnitSystem) using {@link UnitSystem#STANDARD}}.
+     * Shorthand for {@link #asJSON(UnitSystem)} with {@link UnitSystem#STANDARD}.
      * @return JSON
      */
     default CompletableFuture<String> asJSON() {

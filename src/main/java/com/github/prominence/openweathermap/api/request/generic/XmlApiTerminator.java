@@ -36,7 +36,7 @@ public interface XmlApiTerminator {
     String asXML(UnitSystem unitSystem);
 
     /**
-     * Shorthand to {@link #asXML(UnitSystem) using {@link UnitSystem#STANDARD}}.
+     * Shorthand for {@link #asXML(UnitSystem)} with {@link UnitSystem#STANDARD}.
      * @return XML
      */
     default String asXML() {

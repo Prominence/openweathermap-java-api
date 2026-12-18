@@ -38,7 +38,7 @@ public interface HtmlAsyncApiTerminator {
     CompletableFuture<String> asHTML(UnitSystem unitSystem);
 
     /**
-     * Shorthand to {@link #asHTML(UnitSystem) using {@link UnitSystem#STANDARD}}.
+     * Shorthand for {@link #asHTML(UnitSystem)} with {@link UnitSystem#STANDARD}.
      * @return HTML
      */
     default CompletableFuture<String> asHTML() {

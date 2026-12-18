@@ -53,7 +53,7 @@ public interface JsonApiTerminator<T> {
     String asJSON(UnitSystem unitSystem);
 
     /**
-     * Shorthand to {@link #asJSON(UnitSystem) using {@link UnitSystem#STANDARD}}.
+     * Shorthand for {@link #asJSON(UnitSystem)} with {@link UnitSystem#STANDARD}.
      * @return JSON
      */
     default String asJSON() {
