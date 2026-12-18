@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Alexey Zinchenko
+ * Copyright (c) 2021-present Alexey Zinchenko
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,8 +22,11 @@
 
 package com.github.prominence.openweathermap.api.request.air.pollution;
 
-import com.github.prominence.openweathermap.api.model.Coordinate;
+import com.github.prominence.openweathermap.api.model.generic.location.Coordinates;
 import com.github.prominence.openweathermap.api.request.RequestSettings;
+
+import static com.github.prominence.openweathermap.api.request.RequestSettings.LATITUDE_PARAM;
+import static com.github.prominence.openweathermap.api.request.RequestSettings.LONGITUDE_PARAM;
 
 /**
  * The type Current air pollution requester.
@@ -36,13 +39,13 @@ public class CurrentAirPollutionRequester {
      *
      * @param requestSettings request settings object.
      */
-    public CurrentAirPollutionRequester(RequestSettings requestSettings) {
+    CurrentAirPollutionRequester(RequestSettings requestSettings) {
         this.requestSettings = requestSettings;
     }
 
-    public AirPollutionRequestCustomizer byCoordinate(Coordinate coordinate) {
-        requestSettings.putRequestParameter("lat", String.valueOf(coordinate.getLatitude()));
-        requestSettings.putRequestParameter("lon", String.valueOf(coordinate.getLongitude()));
+    public AirPollutionRequestCustomizer byCoordinates(Coordinates coordinates) {
+        requestSettings.putRequestParameter(LATITUDE_PARAM, String.valueOf(coordinates.getLatitude()));
+        requestSettings.putRequestParameter(LONGITUDE_PARAM, String.valueOf(coordinates.getLongitude()));
         return new AirPollutionRequestCustomizer(requestSettings);
     }
 }

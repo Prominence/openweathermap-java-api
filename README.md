@@ -1,65 +1,105 @@
-# OpenWeatherMap Java API [![Build Status][ci-shield]][ci-link] [![codecov][codecov-shield]][codecov-link]
+# OpenWeatherMap Java API [![CI][ci-shield]][ci-link] [![codecov][codecov-shield]][codecov-link] [![FOSSA Status][FOSSA-shield]][FOSSA-link]
 Java API for OpenWeatherMap services.
 
-### Implemented features:
-Free: 
+**Requires Java 17+.** Current release: **`3.0.0`**.
+
+### Development policy
+* **2.x** (`master` / published `2.4.x`) was developed without AI assistance.
+* **3.0 and later** are developed with AI assistance.
+
+### Implemented features
+Free:
 * Current weather data
 * 5 day / 3-hour forecast
-* One Call API
+* One Call API 4 (recommended); One Call API 3 deprecated
 * Air pollution
+* Geocoding API
+
+Paid:
+* Hourly Forecast 4 days
+* Daily Forecast 16 days
+* Climatic Forecast 30 days
+* Solar Radiation API
+* Road Risk API
+* Weather History API (hourly, `weatherHistory()`) - Professional+
+* Accumulated Parameters API (temperature / precipitation, `accumulatedParameters()`) - Professional+
+* Statistical Weather Data API (yearly / monthly / daily, `statisticalWeather()`) - Enterprise
+* Weather Maps 2.0 and radar (PNG tiles, `weatherMaps()`) - paid plans
 
 Other:
-* Request timeout settings
+* Weather Maps 1.0 (PNG tiles, `weatherMaps().classic(...)`) is available for all plans
+* Configurable timeouts / HTTP client via `ApiConfiguration`
+* China regional endpoints (`cn-api` / `cn-pro`) via `.chinaEndpoints()`
 
-### Will be implemented later:
+### Quick start
 
-Free:
-* Geocoding API
-* Weather Stations
-* Weather Triggers
-  
-Paid:
-* Daily Forecast 16 days
-* Hourly Forecast 4 days
-* probably others...
+```java
+OpenWeatherMapClient client = new OpenWeatherMapClient(API_TOKEN);
 
-### Maven coordinates:
+CurrentWeather weather = client
+        .currentWeather()
+        .byCoordinates(new Coordinates(53.9, 27.57))
+        .language(Language.ENGLISH)
+        .retrieve()
+        .asJava(UnitSystem.METRIC);
+```
+
+History, statistics and maps:
+
+```java
+WeatherHistoryResponse history = client.weatherHistory()
+        .byCoordinates(new Coordinates(53.9, 27.57))
+        .start(1578384000L).end(1578470400L)   // or .start(...).count(24)
+        .retrieve().asJava(UnitSystem.METRIC);
+
+List<AccumulatedTemperature> temp = client.accumulatedParameters().temperature()
+        .byCoordinates(coordinates).start(1578384000L).end(1578470400L).threshold(10).retrieve().asJava();
+
+StatisticalWeatherPeriodResponse day = client.statisticalWeather().daily()
+        .byCoordinates(coordinates).month(2).day(11).retrieve().asJava();
+
+byte[] png = client.weatherMaps().classic(WeatherMapLayer.TEMPERATURE, 3, 4, 5).retrieve().asBytes();
+```
+
+Not supported: Weather Maps 3.0 (OpenWeather JavaScript SDK only, no REST API) and Climate Indices
+(Enterprise, no public REST API).
+
+City names and zip codes: resolve via `geocoding()`, then pass coordinates.
+OWM deprecated built-in city/zip/id lookup for Current Weather and 5 day / 3-hour forecast.
+
+### Maven coordinates
 
 ```xml
 <dependency>
-  <groupId>com.github.prominence</groupId>
-  <artifactId>openweathermap-api</artifactId>
-  <version>2.4.3</version>
+    <groupId>com.github.prominence</groupId>
+    <artifactId>openweathermap-api</artifactId>
+    <version>3.0.0</version>
 </dependency>
 ```
 
-### Gradle coordinates:
+### Gradle coordinates
 
 ```groovy
-implementation 'com.github.prominence:openweathermap-api:2.4.3'
+implementation 'com.github.prominence:openweathermap-api:3.0.0'
 ```
 
 ### Documentation
-* [OpenWeatherMap Java API - 1.0](docs/Release_1.0.md)
-* [OpenWeatherMap Java API - 1.1](docs/Release_1.1.md)
-* [OpenWeatherMap Java API - 1.2](docs/Release_1.2.md)
-* [OpenWeatherMap Java API - 2.0.0](docs/Release_2.0.0.md)
-* [OpenWeatherMap Java API - 2.0.1](docs/Release_2.0.1.md)
-* [OpenWeatherMap Java API - 2.1.0](docs/Release_2.1.0.md)
-* [OpenWeatherMap Java API - 2.1.1](docs/Release_2.1.1.md)
-* [OpenWeatherMap Java API - 2.2.0](docs/Release_2.2.0.md)
-* [OpenWeatherMap Java API - 2.3.0](docs/Release_2.3.0.md)
-* [OpenWeatherMap Java API - 2.4.0](docs/Release_2.4.0.md)
-* [OpenWeatherMap Java API - 2.4.1](docs/Release_2.4.1.md)
-* [OpenWeatherMap Java API - 2.4.2](docs/Release_2.4.2.md)
-* [OpenWeatherMap Java API - 2.4.3](docs/Release_2.4.3.md)
+* [3.0.0 usage](docs/Release_3.0.0.md)
+* [Migration from 2.x to 3.0](docs/Migration_2.x_to_3.0.md)
+* [2.4.3](docs/Release_2.4.3.md) (latest 2.x)
+* Earlier releases: [2.4.2](docs/Release_2.4.2.md), [2.4.1](docs/Release_2.4.1.md), [2.4.0](docs/Release_2.4.0.md), …
+
+### Will be implemented later
+Weather Stations, Weather Triggers, and various historical/bulk paid products.
 
 ### License
 MIT
 
-[ci-shield]: https://travis-ci.org/Prominence/openweathermap-java-api.svg?branch=master
-[ci-link]: https://travis-ci.org/Prominence/openweathermap-java-api
-
+[ci-shield]: https://github.com/Prominence/openweathermap-java-api/actions/workflows/ci.yml/badge.svg?branch=master
+[ci-link]: https://github.com/Prominence/openweathermap-java-api/actions/workflows/ci.yml
 
 [codecov-shield]: https://codecov.io/gh/Prominence/openweathermap-java-api/branch/master/graph/badge.svg
 [codecov-link]: https://codecov.io/gh/Prominence/openweathermap-java-api
+
+[FOSSA-shield]: https://app.fossa.com/api/projects/git%2Bgithub.com%2FProminence%2Fopenweathermap-java-api.svg?type=shield
+[FOSSA-link]: https://app.fossa.com/projects/git%2Bgithub.com%2FProminence%2Fopenweathermap-java-api?ref=badge_shield

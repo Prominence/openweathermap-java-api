@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Alexey Zinchenko
+ * Copyright (c) 2021-present Alexey Zinchenko
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,30 +22,33 @@
 
 package com.github.prominence.openweathermap.api.request.weather;
 
+import com.github.prominence.openweathermap.api.model.generic.location.Coordinates;
 import com.github.prominence.openweathermap.api.request.RequestSettings;
-import com.github.prominence.openweathermap.api.request.weather.multiple.MultipleLocationsCurrentWeatherRequester;
-import com.github.prominence.openweathermap.api.request.weather.single.SingleLocationCurrentWeatherRequester;
+import com.github.prominence.openweathermap.api.request.generic.GenericRequester;
+
+import static com.github.prominence.openweathermap.api.request.RequestSettings.LATITUDE_PARAM;
+import static com.github.prominence.openweathermap.api.request.RequestSettings.LONGITUDE_PARAM;
 
 /**
- * The type Current weather requester.
+ * The type Single location current weather requester.
+ * Location must be specified by coordinates; convert city names / zip codes via {@code geocoding()}.
  */
-public class CurrentWeatherRequester {
-    private final RequestSettings requestSettings;
+public class CurrentWeatherRequester extends GenericRequester<CurrentWeatherRequester> {
 
     /**
-     * Instantiates a new Current weather requester.
+     * Instantiates a new Single location current weather requester.
      *
      * @param requestSettings request settings object.
      */
     public CurrentWeatherRequester(RequestSettings requestSettings) {
-        this.requestSettings = requestSettings;
+        super(requestSettings);
+        this.requestSettings.appendToURL("data/2.5/weather");
     }
 
-    public SingleLocationCurrentWeatherRequester single() {
-        return new SingleLocationCurrentWeatherRequester(requestSettings);
+    public CurrentWeatherRequestCustomizer byCoordinates(Coordinates coordinates) {
+        requestSettings.putRequestParameter(LATITUDE_PARAM, String.valueOf(coordinates.getLatitude()));
+        requestSettings.putRequestParameter(LONGITUDE_PARAM, String.valueOf(coordinates.getLongitude()));
+        return new CurrentWeatherRequestCustomizer(requestSettings);
     }
 
-    public MultipleLocationsCurrentWeatherRequester multiple() {
-        return new MultipleLocationsCurrentWeatherRequester(requestSettings);
-    }
 }

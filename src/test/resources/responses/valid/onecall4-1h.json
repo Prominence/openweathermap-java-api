@@ -1,0 +1,36 @@
+{
+  "lat": 51.5,
+  "lon": -0.1,
+  "timezone": "Europe/London",
+  "timezone_offset": 3600,
+  "data": [
+    {
+      "dt": 1777452000,
+      "temp": 287.1,
+      "feels_like": 285.9,
+      "pressure": 1024,
+      "humidity": 50,
+      "dew_point": 277.0,
+      "uvi": 2.0,
+      "clouds": 10,
+      "visibility": 10000,
+      "wind_speed": 6.5,
+      "wind_deg": 80,
+      "wind_gust": 9.1,
+      "pop": 0.1,
+      "rain": {
+        "1h": 0.25
+      },
+      "weather": [
+        {
+          "id": 500,
+          "main": "Rain",
+          "description": "light rain",
+          "icon": "10d"
+        }
+      ]
+    }
+  ],
+  "prev": "https://api.openweathermap.org/data/4.0/onecall/timeline/1h?lat=51.5000&lon=-0.1000&start=1777380000&appid=apiKeyValue",
+  "next": "https://api.openweathermap.org/data/4.0/onecall/timeline/1h?lat=51.5000&lon=-0.1000&start=1777524000&appid=apiKeyValue"
+}

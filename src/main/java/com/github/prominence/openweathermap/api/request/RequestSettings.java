@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Alexey Zinchenko
+ * Copyright (c) 2021-present Alexey Zinchenko
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,38 +23,62 @@
 package com.github.prominence.openweathermap.api.request;
 
 import com.github.prominence.openweathermap.api.conf.TimeoutSettings;
+import com.github.prominence.openweathermap.api.context.ApiConfiguration;
 import com.github.prominence.openweathermap.api.enums.Language;
 import com.github.prominence.openweathermap.api.enums.ResponseType;
 import com.github.prominence.openweathermap.api.enums.UnitSystem;
+import lombok.NonNull;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class RequestSettings {
 
-    private static final String LANG_PARAM = "lang";
-    private static final String UNITS_PARAM = "units";
-    private static final String MODE_PARAM = "mode";
-    private static final String API_KEY_PARAM_NAME = "appid";
+    public static final String LANG_PARAM = "lang";
+    public static final String UNITS_PARAM = "units";
+    public static final String MODE_PARAM = "mode";
+    public static final String API_KEY_PARAM_NAME = "appid";
+    public static final String LATITUDE_PARAM = "lat";
+    public static final String LONGITUDE_PARAM = "lon";
+    public static final String START_PARAM = "start";
+    public static final String END_PARAM = "end";
+    public static final String DATE_TIME_PARAM = "dt";
+    public static final String DATE_PARAM = "date";
+    public static final String TIMEZONE_PARAM = "tz";
+    public static final String QUERY_VALUE_PARAM = "q";
+    public static final String ZIP_PARAM = "zip";
+    public static final String COUNT_PARAM = "cnt";
 
-    private final TimeoutSettings timeoutSettings;
+    private TimeoutSettings timeoutSettings;
 
     private final Map<String, String> requestParameters = new HashMap<>(8);
+    private final Map<String, String> requestHeaders = new HashMap<>(4);
 
-    private final StringBuilder urlAppenderBuilder = new StringBuilder("");
+    private final StringBuilder urlAppenderBuilder = new StringBuilder();
+    private final ApiConfiguration apiConfiguration;
 
     private Language language = Language.ENGLISH;
     private UnitSystem unitSystem = UnitSystem.STANDARD;
-    private boolean useApi3 = false;
+    private Object requestPayload;
+    /**
+     * When set, {@link com.github.prominence.openweathermap.api.core.net.RequestExecutor}
+     * uses this URL as-is (e.g. One Call 4.0 {@code next}/{@code prev} pagination links).
+     */
+    private String absoluteRequestUrl;
 
-    public RequestSettings(String apiKey, TimeoutSettings timeoutSettings) {
-        this.putRequestParameter(API_KEY_PARAM_NAME, apiKey);
+    public RequestSettings(ApiConfiguration apiConfiguration) {
+        this.apiConfiguration = apiConfiguration;
+        this.putRequestParameter(API_KEY_PARAM_NAME, apiConfiguration.getApiKey());
         // make a copy
-        this.timeoutSettings = new TimeoutSettings(timeoutSettings);
+        this.timeoutSettings = new TimeoutSettings(apiConfiguration.getDefaultTimeoutSettings());
     }
 
     public TimeoutSettings getTimeoutSettings() {
         return timeoutSettings;
+    }
+
+    public void setTimeoutSettings(@NonNull TimeoutSettings timeoutSettings) {
+        this.timeoutSettings = timeoutSettings;
     }
 
     public UnitSystem getUnitSystem() {
@@ -91,19 +115,39 @@ public class RequestSettings {
         return requestParameters;
     }
 
+    public void putRequestHeader(String key, String value) {
+        this.requestHeaders.put(key, value);
+    }
+
+    public Map<String, String> getRequestHeaders() {
+        return requestHeaders;
+    }
+
     public void appendToURL(String appendix) {
         urlAppenderBuilder.append(appendix);
     }
 
-    public void setUseApi3() {
-        this.useApi3 = true;
-    }
-
-    public boolean getUseApi3() {
-        return this.useApi3;
-    }
-
     public StringBuilder getUrlAppender() {
         return urlAppenderBuilder;
+    }
+
+    public ApiConfiguration getApiConfiguration() {
+        return apiConfiguration;
+    }
+
+    public Object getPayloadObject() {
+        return requestPayload;
+    }
+
+    public void setPayloadObject(Object payload) {
+        this.requestPayload = payload;
+    }
+
+    public String getAbsoluteRequestUrl() {
+        return absoluteRequestUrl;
+    }
+
+    public void setAbsoluteRequestUrl(String absoluteRequestUrl) {
+        this.absoluteRequestUrl = absoluteRequestUrl;
     }
 }

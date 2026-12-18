@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Alexey Zinchenko
+ * Copyright (c) 2021-present Alexey Zinchenko
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,16 +22,19 @@
 
 package com.github.prominence.openweathermap.api.request.onecall.current;
 
-import com.github.prominence.openweathermap.api.mapper.OneCallWeatherResponseMapper;
-import com.github.prominence.openweathermap.api.model.onecall.current.CurrentWeatherData;
+import com.github.prominence.openweathermap.api.enums.UnitSystem;
+import com.github.prominence.openweathermap.api.model.onecall.current.OneCallCurrentForecast;
+import com.github.prominence.openweathermap.api.model.onecall.current.OneCallCurrentForecastModel;
 import com.github.prominence.openweathermap.api.request.RequestSettings;
-import com.github.prominence.openweathermap.api.utils.RequestUtils;
+import com.github.prominence.openweathermap.api.request.generic.GenericRequestTerminator;
+import com.github.prominence.openweathermap.api.request.generic.JsonApiTerminator;
 
 /**
  * The type One call current weather request terminator.
  */
-public class OneCallCurrentWeatherRequestTerminator {
-    private final RequestSettings requestSettings;
+class OneCallCurrentWeatherRequestTerminator
+        extends GenericRequestTerminator<OneCallCurrentForecast, OneCallCurrentForecastModel>
+        implements JsonApiTerminator<OneCallCurrentForecast> {
 
     /**
      * Instantiates a new One call current weather request terminator.
@@ -39,18 +42,24 @@ public class OneCallCurrentWeatherRequestTerminator {
      * @param requestSettings request settings object.
      */
     OneCallCurrentWeatherRequestTerminator(RequestSettings requestSettings) {
-        this.requestSettings = requestSettings;
+        super(requestSettings);
     }
 
-    public CurrentWeatherData asJava() {
-        return new OneCallWeatherResponseMapper(requestSettings.getUnitSystem()).mapToCurrent(getRawResponse());
+    @Override
+    public String asXML(final UnitSystem unitSystem) {
+        //Method meant to be hidden as only JsonApiTerminator is exposed
+        throw new UnsupportedOperationException("XML format not supported for this API.");
     }
 
-    public String asJSON() {
-        return getRawResponse();
+    @Override
+    public String asHTML(final UnitSystem unitSystem) {
+        //Method meant to be hidden as only JsonApiTerminator is exposed
+        throw new UnsupportedOperationException("HTML format not supported for this API.");
     }
 
-    private String getRawResponse() {
-        return RequestUtils.getResponse(requestSettings);
+    @Override
+    protected Class<OneCallCurrentForecastModel> getValueType() {
+        return OneCallCurrentForecastModel.class;
     }
+
 }

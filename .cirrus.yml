@@ -1,0 +1,14 @@
+container:
+  image: eclipse-temurin:17-jdk
+
+testCoverage_task:
+  gradle_cache:
+    folder: ~/.gradle/caches
+  setup_script:
+    - apt-get update && apt-get install -y curl unzip
+  testCoverage_script: ./gradlew jacocoTestReport --no-daemon && bash <(curl -s https://codecov.io/bash)
+  cleanup_before_cache_script:
+    - rm -rf ~/.gradle/caches/$GRADLE_VERSION/
+    - rm -rf ~/.gradle/caches/transforms-1
+    - rm -rf ~/.gradle/caches/journal-1
+    - find ~/.gradle/caches/ -name "*.lock" -type f -delete

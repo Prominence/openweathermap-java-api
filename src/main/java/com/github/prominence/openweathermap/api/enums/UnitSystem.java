@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Alexey Zinchenko
+ * Copyright (c) 2021-present Alexey Zinchenko
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -45,37 +45,6 @@ public enum UnitSystem {
 
     UnitSystem(String value) {
         this.value = value;
-    }
-
-    /**
-     * Returns wind unit for current unit system.
-     * @return wind unit.
-     */
-    public String getWindUnit() {
-        switch (this) {
-            case IMPERIAL:
-                return "miles/hour";
-            case STANDARD:
-            case METRIC:
-            default:
-                return "meter/sec";
-        }
-    }
-
-    /**
-     * Returns temperature unit for current unit system.
-     * @return temperature unit.
-     */
-    public String getTemperatureUnit() {
-        switch (this) {
-            case METRIC:
-                return "°C";
-            case IMPERIAL:
-                return "°F";
-            case STANDARD:
-            default:
-                return "K";
-        }
     }
 
     /**

@@ -1,0 +1,10 @@
+{
+  "answer": "Hello! Right now in London, it's quite cloudy with overcast skies.",
+  "data": {
+    "London": {
+      "temp": 282.65,
+      "humidity": 91
+    }
+  },
+  "session_id": "d47d2211-f1cf-409c-8297-617d74945571"
+}

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Alexey Zinchenko
+ * Copyright (c) 2021-present Alexey Zinchenko
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,8 +22,12 @@
 
 package com.github.prominence.openweathermap.api.request.onecall.historical;
 
-import com.github.prominence.openweathermap.api.model.Coordinate;
+import com.github.prominence.openweathermap.api.model.generic.location.Coordinates;
 import com.github.prominence.openweathermap.api.request.RequestSettings;
+
+import static com.github.prominence.openweathermap.api.request.RequestSettings.DATE_TIME_PARAM;
+import static com.github.prominence.openweathermap.api.request.RequestSettings.LATITUDE_PARAM;
+import static com.github.prominence.openweathermap.api.request.RequestSettings.LONGITUDE_PARAM;
 
 /**
  * The type One call historical weather requester.
@@ -38,13 +42,13 @@ public class OneCallHistoricalWeatherRequester {
      */
     public OneCallHistoricalWeatherRequester(RequestSettings requestSettings) {
         this.requestSettings = requestSettings;
-        this.requestSettings.appendToURL("onecall/timemachine");
+        this.requestSettings.appendToURL("/timemachine");
     }
 
-    public OneCallHistoricalWeatherRequestCustomizer byCoordinateAndTimestamp(Coordinate coordinate, long unixTime) {
-        requestSettings.putRequestParameter("lat", Double.toString(coordinate.getLatitude()));
-        requestSettings.putRequestParameter("lon", Double.toString(coordinate.getLongitude()));
-        requestSettings.putRequestParameter("dt", Long.toString(unixTime));
+    public OneCallHistoricalWeatherRequestCustomizer byCoordinateAndTimestamp(Coordinates coordinates, long unixTime) {
+        requestSettings.putRequestParameter(LATITUDE_PARAM, String.valueOf(coordinates.getLatitude()));
+        requestSettings.putRequestParameter(LONGITUDE_PARAM, String.valueOf(coordinates.getLongitude()));
+        requestSettings.putRequestParameter(DATE_TIME_PARAM, Long.toString(unixTime));
         return new OneCallHistoricalWeatherRequestCustomizer(requestSettings);
     }
 }

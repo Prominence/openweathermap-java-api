@@ -1,0 +1,133 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'signing'
+    id 'jacoco'
+    id 'io.freefair.lombok' version '9.8.3'
+}
+
+// Prefer Google's Maven Central mirror (shared CI IPs often get 429 from repo.maven.apache.org).
+// Kept for local builds; CI also installs .github/gradle/maven_central_mirror.gradle.
+repositories {
+    maven {
+        name = 'Maven Central (Google mirror)'
+        url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+    }
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
+    implementation 'org.slf4j:slf4j-api:2.0.17'
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'ch.qos.logback:logback-classic:1.5.38'
+    testImplementation 'commons-io:commons-io:2.18.0'
+    testImplementation 'org.mockito:mockito-core:5.14.2'
+}
+
+group = 'com.github.prominence'
+version = '3.0.0'
+description = 'Java OpenWeatherMap API'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+    withSourcesJar()
+    withJavadocJar()
+}
+
+ext {
+    isReleaseVersion = !version.endsWith("SNAPSHOT")
+}
+
+test {
+    useJUnitPlatform()
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+
+            pom {
+                name = 'Java OpenWeatherMap API'
+                description = 'Java API for OpenWeatherMap services.'
+                url = 'https://github.com/Prominence/openweathermap-java-api'
+
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://www.opensource.org/licenses/mit-license.php'
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'Prominence'
+                        name = 'Alexey Zinchenko'
+                        email = 'alexey.zinchenko@protonmail.com'
+                        url = 'https://github.com/prominence'
+                    }
+                }
+                scm {
+                    connection = 'scm:git:git://github.com/Prominence/openweathermap-java-api.git'
+                    developerConnection = 'scm:git:git@github.com:prominence/openweathermap-java-api.git'
+                    url = 'https://github.com/Prominence/openweathermap-java-api'
+                }
+                issueManagement {
+                    url = 'https://github.com/Prominence/openweathermap-java-api/issues'
+                    system = 'GitHub Issues'
+                }
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            name = 'CentralPortal'
+            credentials {
+                // Central Portal user token (same as ~/.m2 settings.xml server id "central")
+                username = project.findProperty('centralPortalUsername')
+                        ?: project.findProperty('ossrhUsername')
+                password = project.findProperty('centralPortalPassword')
+                        ?: project.findProperty('ossrhPassword')
+            }
+            // Legacy OSSRH is shut down; use Portal OSSRH Staging API compatibility endpoint.
+            // After publish: POST .../manual/upload/defaultRepository/<namespace> or publish in UI.
+            // Docs: https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/
+            url = isReleaseVersion
+                    ? 'https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/'
+                    : 'https://central.sonatype.com/repository/maven-snapshots/'
+        }
+    }
+}
+
+signing {
+    sign publishing.publications.mavenJava
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+tasks.withType(GenerateModuleMetadata).configureEach {
+    enabled = false
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        csv.required = false
+        xml.required = true
+        xml.outputLocation = layout.buildDirectory.file('reports/jacoco/report.xml')
+        html.outputLocation = layout.buildDirectory.dir('jacocoHtml')
+    }
+}

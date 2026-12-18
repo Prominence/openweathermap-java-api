@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Alexey Zinchenko
+ * Copyright (c) 2021-present Alexey Zinchenko
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -28,9 +28,9 @@ package com.github.prominence.openweathermap.api.enums;
  */
 public enum SubscriptionPlan {
     /**
-     * Free subscription plan.
+     * An alias that represents any of paid plans: startup, developer, professional or enterprise.
      */
-    FREE,
+    PAID,
 
     /**
      * Startup subscription plan.
@@ -53,12 +53,13 @@ public enum SubscriptionPlan {
     ENTERPRISE,
 
     /**
+     * Special subscription plan. You should contact a manager to get an access.
+     */
+    SPECIAL,
+
+
+    /**
      * All existing subscription plans.
      */
     ALL,
-
-    /**
-     * Special subscription cases.
-     */
-    SPECIAL,
 }

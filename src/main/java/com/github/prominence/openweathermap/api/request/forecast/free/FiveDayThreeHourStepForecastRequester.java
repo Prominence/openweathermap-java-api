@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Alexey Zinchenko
+ * Copyright (c) 2021-present Alexey Zinchenko
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,14 +22,18 @@
 
 package com.github.prominence.openweathermap.api.request.forecast.free;
 
-import com.github.prominence.openweathermap.api.model.Coordinate;
+import com.github.prominence.openweathermap.api.model.generic.location.Coordinates;
 import com.github.prominence.openweathermap.api.request.RequestSettings;
+import com.github.prominence.openweathermap.api.request.generic.GenericRequester;
+
+import static com.github.prominence.openweathermap.api.request.RequestSettings.LATITUDE_PARAM;
+import static com.github.prominence.openweathermap.api.request.RequestSettings.LONGITUDE_PARAM;
 
 /**
  * The forecast requester.
+ * Location must be specified by coordinates; convert city names / zip codes via {@code geocoding()}.
  */
-public class FiveDayThreeHourStepForecastRequester {
-    private final RequestSettings requestSettings;
+public class FiveDayThreeHourStepForecastRequester extends GenericRequester<FiveDayThreeHourStepForecastRequester> {
 
     /**
      * Instantiates a new forecast requester.
@@ -37,43 +41,13 @@ public class FiveDayThreeHourStepForecastRequester {
      * @param requestSettings request settings object.
      */
     public FiveDayThreeHourStepForecastRequester(RequestSettings requestSettings) {
-        this.requestSettings = requestSettings;
-        this.requestSettings.appendToURL("forecast");
+        super(requestSettings);
+        this.requestSettings.appendToURL("data/2.5/forecast");
     }
 
-    public FiveDayThreeHourStepForecastRequestCustomizer byCityName(String cityName) {
-        requestSettings.putRequestParameter("q", cityName);
-        return new FiveDayThreeHourStepForecastRequestCustomizer(requestSettings);
-    }
-
-    public FiveDayThreeHourStepForecastRequestCustomizer byCityName(String cityName, String stateCode) {
-        requestSettings.putRequestParameter("q", cityName + "," + stateCode);
-        return new FiveDayThreeHourStepForecastRequestCustomizer(requestSettings);
-    }
-
-    public FiveDayThreeHourStepForecastRequestCustomizer byCityName(String cityName, String stateCode, String countryCode) {
-        requestSettings.putRequestParameter("q", cityName + "," + stateCode + "," + countryCode);
-        return new FiveDayThreeHourStepForecastRequestCustomizer(requestSettings);
-    }
-
-    public FiveDayThreeHourStepForecastRequestCustomizer byCityId(long cityId) {
-        requestSettings.putRequestParameter("id", Long.toString(cityId));
-        return new FiveDayThreeHourStepForecastRequestCustomizer(requestSettings);
-    }
-
-    public FiveDayThreeHourStepForecastRequestCustomizer byCoordinate(Coordinate coordinate) {
-        requestSettings.putRequestParameter("lat", String.valueOf(coordinate.getLatitude()));
-        requestSettings.putRequestParameter("lon", String.valueOf(coordinate.getLongitude()));
-        return new FiveDayThreeHourStepForecastRequestCustomizer(requestSettings);
-    }
-
-    public FiveDayThreeHourStepForecastRequestCustomizer byZipCodeAndCountry(String zipCode, String countryCode) {
-        requestSettings.putRequestParameter("zip", zipCode + "," + countryCode);
-        return new FiveDayThreeHourStepForecastRequestCustomizer(requestSettings);
-    }
-
-    public FiveDayThreeHourStepForecastRequestCustomizer byZipCodeInUSA(String zipCode) {
-        requestSettings.putRequestParameter("zip", zipCode);
+    public FiveDayThreeHourStepForecastRequestCustomizer byCoordinates(Coordinates coordinates) {
+        requestSettings.putRequestParameter(LATITUDE_PARAM, String.valueOf(coordinates.getLatitude()));
+        requestSettings.putRequestParameter(LONGITUDE_PARAM, String.valueOf(coordinates.getLongitude()));
         return new FiveDayThreeHourStepForecastRequestCustomizer(requestSettings);
     }
 }

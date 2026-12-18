@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Alexey Zinchenko
+ * Copyright (c) 2021-present Alexey Zinchenko
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,113 +24,133 @@ package com.github.prominence.openweathermap.api.request.onecall.current;
 
 import com.github.prominence.openweathermap.api.ApiTest;
 import com.github.prominence.openweathermap.api.OpenWeatherMapClient;
+import com.github.prominence.openweathermap.api.context.ApiConfiguration;
+import com.github.prominence.openweathermap.api.core.net.HttpClient;
 import com.github.prominence.openweathermap.api.enums.Language;
-import com.github.prominence.openweathermap.api.enums.OneCallResultOptions;
 import com.github.prominence.openweathermap.api.enums.UnitSystem;
 import com.github.prominence.openweathermap.api.exception.InvalidAuthTokenException;
-import com.github.prominence.openweathermap.api.exception.NoDataFoundException;
-import com.github.prominence.openweathermap.api.model.Coordinate;
-import com.github.prominence.openweathermap.api.model.onecall.current.CurrentWeatherData;
+import com.github.prominence.openweathermap.api.model.generic.location.Coordinates;
+import com.github.prominence.openweathermap.api.model.onecall.current.OneCallCurrentForecast;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 
-import java.util.concurrent.CompletableFuture;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public class CurrentWeatherOneCallApi3IntegrationTest extends ApiTest {
+
     @Test
-    public void whenRetrieveCurrentOneCallResponseAsJava_thenOk() {
-        final CurrentWeatherData currentWeatherData = getClient()
+    public void testBuilder_ShouldGenerateExpectedUrl_whenCalledWithValidData() {
+        final HttpClient httpClient = mock(HttpClient.class);
+        final ArgumentCaptor<String> urlCaptor = ArgumentCaptor.forClass(String.class);
+        final ApiConfiguration configuration = ApiConfiguration.builder().apiKey("apiKeyValue").httpClient(httpClient).build();
+        when(httpClient.executeGetRequest(urlCaptor.capture())).thenReturn("{}");
+
+        new OpenWeatherMapClient(configuration)
                 .oneCall3()
                 .current()
-                .byCoordinate(Coordinate.of(53.54, 27.34))
+                .byCoordinates(new Coordinates(53.54, 27.34))
                 .language(Language.ENGLISH)
-                .unitSystem(UnitSystem.METRIC)
                 .retrieve()
                 .asJava();
 
-        assertNotNull(currentWeatherData);
-        assertNotNull(currentWeatherData.getDailyList().get(0).getSummary());
+        final String url = urlCaptor.getValue();
+        assertTrue(url.startsWith("https://api.openweathermap.org/data/3.0/onecall?"));
+        assertTrue(url.contains("appid=apiKeyValue"));
+        assertTrue(url.contains("lat=53.54"));
+        assertTrue(url.contains("lon=27.34"));
+        assertTrue(url.contains("lang=en"));
+        assertTrue(url.contains("units=standard"));
+        assertTrue(url.contains("mode=json"));
     }
 
     @Test
-    public void whenRetrieveCurrentOneCallResponseAsJSON_thenOk() {
-        final String responseJson = getClient()
+    public void whenRetrieveCurrentOneCall3ResponseAsJava_thenSummaryIsMapped() throws IOException {
+        final HttpClient httpClient = mock(HttpClient.class);
+        final ApiConfiguration configuration = ApiConfiguration.builder().apiKey("apiKeyValue").httpClient(httpClient).build();
+        when(httpClient.executeGetRequest(anyString())).thenReturn(readResource("/responses/valid/onecall-current.json"));
+
+        final OneCallCurrentForecast forecast = new OpenWeatherMapClient(configuration)
                 .oneCall3()
                 .current()
-                .byCoordinate(Coordinate.of(53.54, 27.34))
+                .byCoordinates(new Coordinates(53.54, 27.34))
                 .language(Language.ENGLISH)
-                .unitSystem(UnitSystem.METRIC)
-                .retrieve()
-                .asJSON();
-
-        assertNotNull(responseJson);
-        assertNotEquals("", responseJson);
-    }
-
-    @Test
-    public void whenRetrieveCurrentOneCallResponseWithExclusionAsJava_thenOk() {
-        final CurrentWeatherData currentWeatherData = getClient()
-                .oneCall3()
-                .current()
-                .byCoordinate(Coordinate.of(53.54, 27.34))
-                .language(Language.ENGLISH)
-                .unitSystem(UnitSystem.METRIC)
-                .exclude(OneCallResultOptions.CURRENT, OneCallResultOptions.MINUTELY)
                 .retrieve()
                 .asJava();
 
-        assertNotNull(currentWeatherData);
-        assertNull(currentWeatherData.getCurrent());
-        assertNull(currentWeatherData.getMinutelyList());
-        assertNotNull(currentWeatherData.getDailyList().get(0).getSummary());
+        assertNotNull(forecast);
+        assertNotNull(forecast.getDailyForecast());
+        assertNotNull(forecast.getDailyForecast().get(0).getSummary());
     }
 
     @Test
-    public void whenRetrieveCurrentOneCallAsyncResponseAsJava_thenOk() throws ExecutionException, InterruptedException {
-        final CompletableFuture<CurrentWeatherData> currentWeatherDataFuture = getClient()
+    public void whenRetrieveCurrentOneCall3ResponseAsJava_live_thenOk() {
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
+
+        final OneCallCurrentForecast forecast = getClient()
                 .oneCall3()
                 .current()
-                .byCoordinate(Coordinate.of(53.54, 27.34))
+                .byCoordinates(new Coordinates(53.54, 27.34))
                 .language(Language.ENGLISH)
-                .unitSystem(UnitSystem.METRIC)
+                .retrieve()
+                .asJava();
+
+        assertNotNull(forecast);
+        assertNotNull(forecast.getDailyForecast().get(0).getSummary());
+    }
+
+    @Test
+    public void whenRetrieveCurrentOneCall3AsyncResponseAsJava_live_thenOk() throws ExecutionException, InterruptedException {
+        Assumptions.assumeTrue(isLiveApiEnabled(), "Live API tests disabled.");
+        Assumptions.assumeTrue(isOneCallLiveEnabled(), "Skipping one-call API calls.");
+
+        final OneCallCurrentForecast forecast = getClient()
+                .oneCall3()
+                .current()
+                .byCoordinates(new Coordinates(53.54, 27.34))
+                .language(Language.ENGLISH)
                 .retrieveAsync()
-                .asJava();
+                .asJava()
+                .get();
 
-        assertNotNull(currentWeatherDataFuture);
-        assertNotNull(currentWeatherDataFuture.get());
-        assertNotNull(currentWeatherDataFuture.get().getDailyList().get(0).getSummary());
+        assertNotNull(forecast);
+        assertNotNull(forecast.getDailyForecast().get(0).getSummary());
     }
 
     @Test
-    public void whenRetrieveCurrentOneCallAsyncResponseAsJSON_thenOk() throws ExecutionException, InterruptedException {
-        final CompletableFuture<String> responseJsonFuture = getClient()
-                .oneCall3()
-                .current()
-                .byCoordinate(Coordinate.of(53.54, 27.34))
-                .language(Language.ENGLISH)
-                .unitSystem(UnitSystem.METRIC)
-                .retrieveAsync()
-                .asJSON();
-
-        assertNotNull(responseJsonFuture);
-        final String responseJson = responseJsonFuture.get();
-        assertNotNull(responseJson);
-    }
-
-    @Test
-    public void whenRequestOnecallWithInvalidApiKey_thenThrowAnException() {
-        OpenWeatherMapClient client = new OpenWeatherMapClient("invalidKey");
+    public void whenRequestOneCall3WithInvalidApiKey_thenThrowAnException() {
+        final HttpClient httpClient = mock(HttpClient.class);
+        when(httpClient.executeGetRequest(anyString())).thenThrow(InvalidAuthTokenException.class);
+        final OpenWeatherMapClient client = new OpenWeatherMapClient(ApiConfiguration.builder()
+                .apiKey("invalidKey")
+                .httpClient(httpClient)
+                .build());
         assertThrows(InvalidAuthTokenException.class, () ->
-                client
-                        .oneCall3()
+                client.oneCall3()
                         .current()
-                        .byCoordinate(Coordinate.of(53.54, 27.34))
+                        .byCoordinates(new Coordinates(53.54, 27.34))
                         .language(Language.ENGLISH)
-                        .unitSystem(UnitSystem.METRIC)
                         .retrieve()
-                        .asJSON()
+                        .asJSON(UnitSystem.METRIC)
         );
+    }
+
+    private static String readResource(String path) throws IOException {
+        try (InputStream inputStream = Objects.requireNonNull(
+                CurrentWeatherOneCallApi3IntegrationTest.class.getResourceAsStream(path))) {
+            return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
+        }
     }
 }
