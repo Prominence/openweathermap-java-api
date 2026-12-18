@@ -10,7 +10,7 @@
 |---|---|---|
 | Java | 8+ | **17+** |
 | Build of the library | Maven | Gradle (consumers unchanged) |
-| Version | `2.4.x` | `3.0.0-SNAPSHOT` / `3.0.0` |
+| Version | `2.4.x` | **`3.0.0`** |
 
 ## Client construction
 
@@ -99,7 +99,7 @@ Manual JSON mappers were replaced with Jackson annotations + dedicated deseriali
 
 ## Suggested migration steps
 
-1. Bump dependency to `3.0.0-SNAPSHOT` (or `3.0.0` when released) and set language level to 17.
+1. Bump dependency to `3.0.0` and set language level to 17.
 2. Replace client construction and timeout setup.
 3. Replace `Coordinate` with `Coordinates`.
 4. Fix current-weather call chains (`single()` removed).

@@ -1,7 +1,7 @@
 # OpenWeatherMap Java API [![CI][ci-shield]][ci-link] [![codecov][codecov-shield]][codecov-link] [![FOSSA Status][FOSSA-shield]][FOSSA-link]
 Java API for OpenWeatherMap services.
 
-**Requires Java 17+.** Current development line is `3.0.0-SNAPSHOT` (`dev` branch).
+**Requires Java 17+.** Current release: **`3.0.0`**.
 
 ### Development policy
 * **2.x** (`master` / published `2.4.x`) was developed without AI assistance.
@@ -73,22 +73,20 @@ OWM deprecated built-in city/zip/id lookup for Current Weather and 5 day / 3-hou
 <dependency>
     <groupId>com.github.prominence</groupId>
     <artifactId>openweathermap-api</artifactId>
-    <version>3.0.0-SNAPSHOT</version>
+    <version>3.0.0</version>
 </dependency>
 ```
-
-Snapshot repository: `https://oss.sonatype.org/content/repositories/snapshots`
 
 ### Gradle coordinates
 
 ```groovy
-implementation 'com.github.prominence:openweathermap-api:3.0.0-SNAPSHOT'
+implementation 'com.github.prominence:openweathermap-api:3.0.0'
 ```
 
 ### Documentation
-* [3.0 SNAPSHOT usage](docs/SNAPSHOT.md)
+* [3.0.0 usage](docs/Release_3.0.0.md)
 * [Migration from 2.x to 3.0](docs/Migration_2.x_to_3.0.md)
-* [2.4.3](docs/Release_2.4.3.md) (latest 2.x line on `master`)
+* [2.4.3](docs/Release_2.4.3.md) (latest 2.x)
 * Earlier releases: [2.4.2](docs/Release_2.4.2.md), [2.4.1](docs/Release_2.4.1.md), [2.4.0](docs/Release_2.4.0.md), …
 
 ### Will be implemented later
@@ -97,10 +95,10 @@ Weather Stations, Weather Triggers, and various historical/bulk paid products.
 ### License
 MIT
 
-[ci-shield]: https://github.com/Prominence/openweathermap-java-api/actions/workflows/ci.yml/badge.svg?branch=dev
+[ci-shield]: https://github.com/Prominence/openweathermap-java-api/actions/workflows/ci.yml/badge.svg?branch=master
 [ci-link]: https://github.com/Prominence/openweathermap-java-api/actions/workflows/ci.yml
 
-[codecov-shield]: https://codecov.io/gh/Prominence/openweathermap-java-api/branch/dev/graph/badge.svg
+[codecov-shield]: https://codecov.io/gh/Prominence/openweathermap-java-api/branch/master/graph/badge.svg
 [codecov-link]: https://codecov.io/gh/Prominence/openweathermap-java-api
 
 [FOSSA-shield]: https://app.fossa.com/api/projects/git%2Bgithub.com%2FProminence%2Fopenweathermap-java-api.svg?type=shield
