@@ -29,7 +29,7 @@ dependencies {
 }
 
 group = 'com.github.prominence'
-version = '3.0.0'
+version = '3.0.1-SNAPSHOT'
 description = 'Java OpenWeatherMap API'
 
 java {

@@ -1,7 +1,7 @@
 # OpenWeatherMap Java API [![CI][ci-shield]][ci-link] [![codecov][codecov-shield]][codecov-link] [![FOSSA Status][FOSSA-shield]][FOSSA-link]
 Java API for OpenWeatherMap services.
 
-**Requires Java 17+.** Current release: **`3.0.0`**.
+**Requires Java 17+.** Current release: **`3.0.0`**. Development line: `3.0.1-SNAPSHOT` (`dev`).
 
 ### Development policy
 * **2.x** (`master` / published `2.4.x`) was developed without AI assistance.
@@ -73,18 +73,21 @@ OWM deprecated built-in city/zip/id lookup for Current Weather and 5 day / 3-hou
 <dependency>
     <groupId>com.github.prominence</groupId>
     <artifactId>openweathermap-api</artifactId>
-    <version>3.0.0</version>
+    <version>3.0.1-SNAPSHOT</version>
 </dependency>
 ```
+
+Snapshot repository: `https://central.sonatype.com/repository/maven-snapshots/`
 
 ### Gradle coordinates
 
 ```groovy
-implementation 'com.github.prominence:openweathermap-api:3.0.0'
+implementation 'com.github.prominence:openweathermap-api:3.0.1-SNAPSHOT'
 ```
 
 ### Documentation
 * [3.0.0 usage](docs/Release_3.0.0.md)
+* [3.0.1-SNAPSHOT notes](docs/SNAPSHOT.md)
 * [Migration from 2.x to 3.0](docs/Migration_2.x_to_3.0.md)
 * [2.4.3](docs/Release_2.4.3.md) (latest 2.x)
 * Earlier releases: [2.4.2](docs/Release_2.4.2.md), [2.4.1](docs/Release_2.4.1.md), [2.4.0](docs/Release_2.4.0.md), …
