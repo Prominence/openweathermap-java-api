@@ -29,14 +29,14 @@ Paid:
 <dependency>
   <groupId>com.github.prominence</groupId>
   <artifactId>openweathermap-api</artifactId>
-  <version>2.4.2</version>
+  <version>2.4.3</version>
 </dependency>
 ```
 
 ### Gradle coordinates:
 
 ```groovy
-implementation 'com.github.prominence:openweathermap-api:2.4.2'
+implementation 'com.github.prominence:openweathermap-api:2.4.3'
 ```
 
 ### Documentation
@@ -52,6 +52,7 @@ implementation 'com.github.prominence:openweathermap-api:2.4.2'
 * [OpenWeatherMap Java API - 2.4.0](docs/Release_2.4.0.md)
 * [OpenWeatherMap Java API - 2.4.1](docs/Release_2.4.1.md)
 * [OpenWeatherMap Java API - 2.4.2](docs/Release_2.4.2.md)
+* [OpenWeatherMap Java API - 2.4.3](docs/Release_2.4.3.md)
 
 ### License
 MIT
