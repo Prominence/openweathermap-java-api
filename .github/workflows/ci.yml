@@ -28,6 +28,12 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      # Avoid Maven Central 429/403 on shared GitHub Actions egress IPs
+      - name: Prefer Maven Central Google mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/gradle/maven_central_mirror.gradle ~/.gradle/init.d/
+
       - name: Build and test
         run: ./gradlew build jacocoTestReport --no-daemon
 

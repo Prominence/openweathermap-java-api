@@ -1,0 +1,64 @@
+// Prefer Google's Maven Central mirror; fall back to Maven Central only for artifacts
+// the mirror does not have yet. Mitigates 429/403 on shared CI egress (e.g. GitHub Actions).
+// See: https://central.sonatype.org/faq/429-error/
+
+def central = ~/^https:\/\/(repo\.maven\.apache\.org|repo1\.maven\.org)\/maven2\/?/
+def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def fallback = 'mavenCentralBehindMirror'
+
+def addFallback = { RepositoryHandler repositories ->
+    repositories.maven { repository ->
+        name = fallback
+        url = 'https://repo.maven.apache.org/maven2/'
+        // Gradle 9.3+: keep resolving from earlier repos if Central is disabled after failures
+        if (repository.hasProperty('allowInsecureContinueWhenDisabled')) {
+            repository.allowInsecureContinueWhenDisabled.set(true)
+        }
+    }
+}
+
+def toMirror = { RepositoryHandler repositories ->
+    def hasFallback = false
+    repositories.all { repository ->
+        if (repository.name == fallback) {
+            return
+        }
+        if (repository instanceof MavenArtifactRepository) {
+            def url = repository.url.toString()
+            if (url =~ central) {
+                repository.url = url.replaceFirst(central, mirror)
+                if (!hasFallback) {
+                    hasFallback = true
+                    addFallback(repositories)
+                    return
+                }
+            }
+        }
+        def last = repositories.findByName(fallback)
+        if (hasFallback && !repositories.last().is(last)) {
+            repositories.remove(last)
+            repositories.add(last)
+        }
+    }
+}
+
+beforeSettings { settings ->
+    toMirror(settings.buildscript.repositories)
+    toMirror(settings.pluginManagement.repositories)
+    toMirror(settings.dependencyResolutionManagement.repositories)
+}
+
+settingsEvaluated { settings ->
+    if (settings.pluginManagement.repositories.isEmpty()) {
+        settings.pluginManagement.repositories { repositories ->
+            maven { url = mirror }
+            addFallback(repositories)
+            gradlePluginPortal()
+        }
+    }
+}
+
+allprojects { project ->
+    toMirror(project.buildscript.repositories)
+    toMirror(project.repositories)
+}
